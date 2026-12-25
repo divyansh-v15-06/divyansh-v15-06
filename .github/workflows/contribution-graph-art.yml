@@ -1,17 +1,39 @@
-name: Generate Breakout
+name: Draw profile cards
 
 on:
   schedule:
     - cron: "0 0 * * *"   # runs daily at midnight UTC
   workflow_dispatch: {}
+  issues:
+    types: [opened, edited, deleted, labeled, unlabeled]
   push:
     branches: [main]
-    paths: [".github/workflows/contribution-graph-art.yml", "assets/art.py", "assets/stats.py"]
+    paths: [".github/workflows/contribution-graph-art.yml", "assets/art.py", "assets/stats.py", "assets/guestbook.py"]
 
 jobs:
+  # Reply to a new guestbook entry and close it, so the issue list stays empty.
+  thank:
+    if: github.event_name == 'issues' && github.event.action == 'opened' && startsWith(github.event.issue.title, 'Lantern:')
+    permissions:
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - run: |
+          gh label create approved --color FFB074 --description "Show this guestbook message" --force
+          gh label create hidden --color 343E6B --description "Hide this lantern" --force
+          gh issue close "$NUMBER" --comment "Thanks for stopping by! Your lantern will be on the water in a few minutes. Your message appears once it has been approved."
+
   generate:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Lantern:')
+    concurrency: draw-profile
     permissions:
       contents: write
+      issues: read
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -19,21 +41,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Pac-Man graph
-        uses: abozanona/pacman-contribution-graph@main
-        with:
-          github_user_name: ${{ github.repository_owner }}
-
-      - name: Move generated SVG to temp
-        run: |
-          mkdir -p /tmp/pacman-images
-          # Swap the greens for the profile's night palette
-          sed -e 's/#161b22/#182040/g' -e 's/#0e4429/#5b3a45/g' -e 's/#006d32/#a85c4a/g' -e 's/#26a641/#ee8a5e/g' -e 's/#39d353/#ffd08a/g' -e 's/#0d1117/#10162c/g' -e 's/#ffffff/#59649c/g' -e 's/#8b949e/#aab0d3/g' dist/pacman-contribution-graph-dark.svg > /tmp/pacman-images/breakout.svg
-
       - name: Draw daily cards
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 assets/stats.py "${{ github.repository_owner }}" /tmp/pacman-images
+        run: |
+          mkdir -p /tmp/cards
+          python3 assets/stats.py "${{ github.repository_owner }}" /tmp/cards
+
+      - name: Draw guestbook
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 assets/guestbook.py "${{ github.repository }}" /tmp/cards
 
       - name: Configure git
         run: |
@@ -44,7 +62,7 @@ jobs:
         run: |
           git checkout --orphan output
           git rm -rf .
-          mv /tmp/pacman-images/*.svg .
+          mv /tmp/cards/*.svg .
           git add ./*.svg
           git commit -m "chore: update daily profile SVGs" || echo "No changes to commit"
           git push --force origin output

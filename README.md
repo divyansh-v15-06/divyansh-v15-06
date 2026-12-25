@@ -1,14 +1,8 @@
-<img src="assets/night.svg" width="100%" alt="Fireworks over a harbour at night. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go">
-
-<img align="right" src="assets/reze.webp" width="40%" alt="Reze smiling on a rainy night, from Chainsaw Man">
+<img src="assets/night.svg" width="100%" alt="A festival night on a lake below the Dhauladhar mountains. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go">
 
 I'm a computer science undergrad at NIT Hamirpur (2024 – 2028, CGPA 8.76). I build backend systems in Rust, Go and Node.js, and run three Linux servers for my college with Docker. Right now I'm working on Lookout and Dheere. I also qualified for the Summer of Bitcoin 2026 challenge round, working on PSBTs (BIP-174) and transaction analysis. Also a Reze fan.
 
 [LinkedIn](https://www.linkedin.com/in/divyansh-jamwal-95401b341/) · [Email](mailto:divyanshxanshu@gmail.com) · [X](https://x.com/divyansh_ye15) · [LeetCode](https://leetcode.com/u/DivyanshJamwal/)
-
-<br clear="right">
-
-<img src="assets/divider.svg" width="100%" alt="">
 
 ### Projects
 
@@ -31,8 +25,6 @@ I'm a computer science undergrad at NIT Hamirpur (2024 – 2028, CGPA 8.76). I b
 
 [Nostr Components](https://github.com/saiy2k/nostr-components): keyboard accessibility for the follow button ([#51](https://github.com/saiy2k/nostr-components/pull/51)) and install docs ([#49](https://github.com/saiy2k/nostr-components/pull/49)).
 
-<img src="assets/divider.svg" width="100%" alt="">
-
 ### What I work with
 
 <img src="assets/stack.svg" width="100%" alt="My tech stack as festival lanterns, listed as text below">
@@ -52,8 +44,6 @@ I'm a computer science undergrad at NIT Hamirpur (2024 – 2028, CGPA 8.76). I b
 
 Co-lead of GDG on Campus NIT Hamirpur, EC coordinator at E-Cell, and project lead for GDG Abyss, a web-based event platform.
 
-<img src="assets/divider.svg" width="100%" alt="">
-
 ### GitHub stats
 
 <img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/skyline.svg" width="100%" alt="My year on GitHub as a city skyline, one building per week, with contributions, merged pull requests and streaks">
@@ -63,8 +53,12 @@ Co-lead of GDG on Campus NIT Hamirpur, EC coordinator at E-Cell, and project lea
 <img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/weekdays.svg" width="390" alt="Contributions by day of the week">
 </p>
 
-<img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/breakout.svg" width="100%" alt="Pac-Man eating my GitHub contribution graph">
-
 <p align="center">
-<a href="https://leetcode.com/u/DivyanshJamwal/"><img width="600" src="https://leetcard.jacoblin.cool/DivyanshJamwal?ext=heatmap&font=baloo2&colors=10162c,343e6b,f4eef6,aab0d3,ffb074,ffe0a8,ee6f5e,b78fd6" alt="LeetCode progress and heatmap"></a>
+<a href="https://leetcode.com/u/DivyanshJamwal/"><img width="600" src="https://leetcard.jacoblin.cool/DivyanshJamwal?ext=heatmap&colors=10162c,343e6b,f4eef6,aab0d3,ffb074,ffe0a8,ee6f5e,b78fd6" alt="LeetCode progress and heatmap"></a>
 </p>
+
+### Guestbook
+
+<a href="https://github.com/divyansh-v15-06/divyansh-v15-06/issues/new?title=Lantern%3A%20your%20message%20here&body=Change%20the%20message%20in%20the%20title%2C%20then%20submit.%20Your%20username%20goes%20on%20the%20lantern."><img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/guestbook.svg" width="100%" alt="Lanterns floating on the lake, one for each visitor who signed"></a>
+
+**[Light a lantern](https://github.com/divyansh-v15-06/divyansh-v15-06/issues/new?title=Lantern%3A%20your%20message%20here&body=Change%20the%20message%20in%20the%20title%2C%20then%20submit.%20Your%20username%20goes%20on%20the%20lantern.)** and your username floats on the water. You only need to edit the title and submit.

@@ -238,23 +238,83 @@ def lamp(x, y, k, delay=0):
             '<path d="M-5 7H5M-5 27H5" stroke="#3a2430" stroke-width="2.5"/></g>')
 
 
-def pier():
-    """An empty pier with one lantern left burning."""
-    b = '<path d="M0 270H470V277H0Z" fill="#0a0d1c"/><path d="M0 270H470" stroke="#6d5570"/>'
-    b += "".join(f'<rect x="{x}" y="277" width="7" height="23" fill="#0a0d1c"/>' for x in range(30, 470, 72))
-    b += '<path d="M446 270V186Q446 178 438 178H424" fill="none" stroke="#0a0d1c" stroke-width="4" stroke-linecap="round"/>'
-    return b + '<ellipse cx="424" cy="271" rx="44" ry="4" fill="#ffb066" opacity=".28"/>' + lamp(424, 179, 1.35)
+def ridge(r, x0, x1, y, rough, steps=6):
+    """A natural looking skyline by midpoint displacement."""
+    pts = [(x0, y + r.uniform(-rough, rough)), (x1, y + r.uniform(-rough, rough))]
+    for _ in range(steps):
+        out = [pts[0]]
+        for a, b in zip(pts, pts[1:]):
+            out += [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + r.uniform(-rough, rough)), b]
+        pts, rough = out, rough * .52
+    return pts
 
 
-def divider():
-    """A string of lanterns between sections."""
-    b, w = f"<defs>{LANTERN}</defs>" + '<path d="M0 6Q215 34 430 6T860 6" fill="none" stroke="#7b739a" stroke-width="1.5"/>', 860
-    b = b.replace("T860 6", "Q645 34 860 6")
-    for i in range(12):
-        x = (i + .5) * w / 12
-        u = (x % 430) / 430
-        b += lamp(x, 6 + 56 * u * (1 - u), .8, i * 1.3 % 4)
-    save("divider.svg", w, 54, "", LIT, b)
+def path(pts):
+    return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+
+
+# The Dhauladhar range above Hamirpur: (x, y) of peaks and the saddles between them, for a shore at y = 0.
+PEAKS = ((-20, -38), (45, -72), (92, -50), (150, -84), (196, -58), (262, -78), (318, -52), (392, -98), (438, -70), (498, -126),
+         (546, -88), (604, -146), (662, -98), (716, -132), (768, -84), (822, -112), (880, -70))
+
+
+def mountains(w, shore, k=1.0, seed=5):
+    """Snow peaks, two forested ridges and mist, standing on a shoreline."""
+    r = random.Random(seed)
+    peaks = [(x * w / 860, shore + y * k) for x, y in PEAKS]
+    line = [peaks[0]]
+    for a, b in zip(peaks, peaks[1:]):
+        for f in (.25, .5, .75):
+            line.append((a[0] + (b[0] - a[0]) * f + r.uniform(-3, 3), a[1] + (b[1] - a[1]) * f + r.uniform(-5, 5) * k))
+        line.append(b)
+    b = f'<path d="{path(line)}V{shore}H-20Z" fill="url(#rock)"/>'
+    for n in range(1, len(peaks) - 1, 2):  # snow catches the last light on the right-hand faces
+        at = line.index(peaks[n])
+        (px, py), side = peaks[n], line[at:at + 4]
+        drop = (shore - py) * .62
+        inner = [(px + dx, py + drop * f) for dx, f in ((13, .92), (5, .8), (9, .62), (-1, .52), (4, .34), (-2, .2))]
+        b += f'<path d="{path(side + inner)}Z" fill="url(#snow)"/>'
+        shade = [line[at - 1], (px - 9, py + drop * .42), (px - 4, py + drop * .3), (px - 5, py + drop * .52), (px, py + drop * .36)]
+        b += f'<path d="{path([(px, py)] + shade)}Z" fill="#8f8fc0" opacity=".3"/>'
+    b += f'<rect y="{shore - 62 * k:.0f}" width="{w}" height="{62 * k:.0f}" fill="url(#mist)"/>'
+    for y, rough, colour in ((-34, 15, "#232a52"), (-15, 10, "#131a38")):
+        hill = ridge(r, -10, w + 10, shore + y * k, rough * k)
+        b += f'<path d="{path(hill)}V{shore}H-10Z" fill="{colour}"/>'
+    return b
+
+
+SCENE = ('<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a1024"/><stop offset=".55" stop-color="#232a55"/><stop offset=".85" stop-color="#6a4a68"/><stop offset="1" stop-color="#b06f68"/></linearGradient>'
+         '<linearGradient id="water" x2="0" y2="1"><stop stop-color="#4a3a5c"/><stop offset=".35" stop-color="#1c2145"/><stop offset="1" stop-color="#0a1024"/></linearGradient>'
+         '<linearGradient id="rock" x2="0" y2="1"><stop stop-color="#4b4f86"/><stop offset="1" stop-color="#383a68"/></linearGradient>'
+         '<linearGradient id="snow" x2="0" y2="1"><stop stop-color="#ffe3cf"/><stop offset=".6" stop-color="#d79c9c" stop-opacity=".75"/><stop offset="1" stop-color="#8a6a92" stop-opacity="0"/></linearGradient>'
+         '<linearGradient id="mist" x2="0" y2="1"><stop stop-color="#a77a92" stop-opacity="0"/><stop offset="1" stop-color="#a77a92" stop-opacity=".55"/></linearGradient>'
+         '<filter id="soft"><feGaussianBlur stdDeviation="1.6 .8"/></filter>'
+         '<filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .9  .5 0 0 0 -.17"/></filter>')
+
+
+def pines(r, xs, y, tall, colour="#080c1c"):
+    """Deodars on the bank."""
+    b = ""
+    for x in xs:
+        h = tall * r.uniform(.6, 1.1)
+        half = h * .2
+        left, right = [], []
+        for n in range(1, 7):
+            level, reach = y - h * (1 - n / 6.4), half * n / 6
+            left += [(x - reach, level), (x - reach * .5, level - h * .02)]
+            right += [(x + reach, level), (x + reach * .5, level - h * .02)]
+        b += f'<path d="{path([(x, y - h)] + right + [(x + 1.5, y), (x - 1.5, y)] + left[::-1])}Z" fill="{colour}"/>'
+    return b
+
+
+def pier(shore, bottom):
+    """A jetty with one lantern left burning."""
+    y = bottom - 40
+    b = f'<path d="M0 {y}H398L404 {y + 6}H0Z" fill="#0b0f20"/><path d="M0 {y}H398" stroke="#c98a78" stroke-opacity=".55"/>'
+    b += "".join(f'<path d="M{x} {y + 6}V{bottom}" stroke="#0b0f20" stroke-width="5"/><path d="M{x + 1} {y + 24}v{bottom - y}" stroke="#0b0f20" stroke-width="9" opacity=".25"/>' for x in range(150, 400, 58))
+    b += f'<path d="M384 {y}V{y - 84}Q384 {y - 92} 376 {y - 92}H362" fill="none" stroke="#0b0f20" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<ellipse cx="362" cy="{y + 2}" rx="38" ry="3" fill="#ffb066" opacity=".35"/>' + lamp(362, y - 91, 1.05)
+    return b + "".join(f'<path d="M{362 - q} {y + 14 + n * 6}h{2 * q}" stroke="#ffb066" stroke-opacity="{.4 - n * .08:.2f}" stroke-width="1.5"/>' for n, q in enumerate((15, 9, 12, 6)))
 
 
 STACK = (
@@ -302,51 +362,58 @@ def lanterns():
 
 
 def night():
-    """Header: summer fireworks over a harbour."""
+    """Header: a festival night on a lake below the Dhauladhar."""
     r = random.Random(15)
-    w, h, sea = 860, 300, 212
+    w, h, shore = 860, 360, 246
     css = LIT + """@keyframes ray{0%{stroke-dashoffset:14;opacity:0}4%{opacity:1}26%{stroke-dashoffset:-72;opacity:.9}40%,100%{stroke-dashoffset:-92;opacity:0}}
-.ray{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:13 300;stroke-dashoffset:-60;animation:ray 7s cubic-bezier(.1,.6,.3,1) infinite both}
-@keyframes glow{0%{opacity:0}6%{opacity:.5}36%,100%{opacity:0}}.glow{opacity:.3;animation:glow 7s infinite both}
+.ray{fill:none;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:16 300;stroke-dashoffset:-60;animation:ray 12s cubic-bezier(.1,.6,.3,1) infinite both}
+@keyframes glow{0%{opacity:0}6%{opacity:.4}30%,100%{opacity:0}}.glow{opacity:.2;animation:glow 12s infinite both}
 @keyframes tw{50%{opacity:.25}}.tw{animation:tw 4s infinite}
-@keyframes sea{50%{transform:translateX(12px)}}.sea{animation:sea 6s infinite ease-in-out}"""
-    b = f'''<defs>{LANTERN}<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a1024"/><stop offset=".62" stop-color="#1c2547"/><stop offset="1" stop-color="#5a3f5c"/></linearGradient>
-<linearGradient id="water" x2="0" y2="1"><stop stop-color="#3a3150"/><stop offset="1" stop-color="#0a1024"/></linearGradient>
-<clipPath id="r"><rect width="{w}" height="{h}" rx="8"/></clipPath>
-<filter id="bl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="16"/></filter></defs>
-<g clip-path="url(#r)"><rect width="{w}" height="{sea}" fill="url(#sky)"/><rect y="{sea}" width="{w}" height="{h - sea}" fill="url(#water)"/>'''
-    for _ in range(70):
-        cls = "tw" if r.random() < .3 else ""
-        b += (f'<circle class="{cls}" cx="{r.uniform(0, w):.0f}" cy="{r.uniform(4, 150):.0f}" r="{r.uniform(.4, 1.2):.1f}" '
-              f'fill="#dfe6ff" opacity="{r.uniform(.3, .9):.1f}" style="animation-delay:-{r.uniform(0, 4):.1f}s"/>')
-    bursts = ((610, 84, 74, "#ffb37a", 30, 0), (742, 66, 52, "#ff7f8e", 24, 1.9),
-              (505, 62, 44, "#a9c7ff", 22, 3.6), (690, 122, 40, "#ffe3a3", 20, 5.1))
+@keyframes sea{50%{transform:translateX(10px)}}.sea{animation:sea 8s infinite ease-in-out}"""
+    b = (f'<defs>{LANTERN}{SCENE}<clipPath id="r"><rect width="{w}" height="{h}" rx="8"/></clipPath><clipPath id="lake"><rect y="{shore}" width="{w}" height="{h - shore}"/></clipPath>'
+         '<filter id="bl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="16"/></filter></defs>'
+         f'<g clip-path="url(#r)"><rect width="{w}" height="{shore}" fill="url(#sky)"/>')
+    for _ in range(110):
+        cls = "tw" if r.random() < .2 else ""
+        y = 150 * r.random() ** 1.5
+        b += (f'<circle class="{cls}" cx="{r.uniform(0, w):.0f}" cy="{y + 3:.0f}" r="{r.choice((.4, .5, .6, .8, 1.1))}" fill="#e8ecff" '
+              f'opacity="{r.uniform(.25, .9):.1f}" style="animation-delay:-{r.uniform(0, 4):.1f}s"/>')
+    bursts = ((668, 62, 50, "#ffc894", 34, 0), (770, 92, 34, "#ff9a8e", 24, 1.6), (560, 84, 30, "#ffe6b0", 22, 5.4))
     for x, y, size, colour, n, delay in bursts:
         when = f'style="animation-delay:{delay}s"'
         b += f'<circle class="glow" {when} cx="{x}" cy="{y}" r="{size * .6:.0f}" fill="{colour}" filter="url(#bl)"/>'
-        b += f'<ellipse class="glow" {when} cx="{x}" cy="{sea + 28}" rx="{size * .5:.0f}" ry="22" fill="{colour}" filter="url(#bl)"/>'
-        for ring, count in ((1, n), (.58, n // 2)):
+        for ring, count in ((1, n), (.6, n // 2)):
             for i in range(count):
-                a = 2 * math.pi * i / count + ring
-                reach = size * ring * r.uniform(.92, 1.06)
+                a = 2 * math.pi * i / count + ring + r.uniform(-.05, .05)
+                reach = size * ring * r.uniform(.8, 1.08)
                 ex, ey = x + reach * math.cos(a), y + reach * math.sin(a)
                 b += (f'<path class="ray" pathLength="100" {when} stroke="{colour}" '
-                      f'd="M{x} {y}Q{(x + ex) / 2:.1f} {(y + ey) / 2 - 3:.1f} {ex:.1f} {ey + reach * .16:.1f}"/>')
-    b += f'<path d="M0 {sea}V188Q90 172 170 190T340 194T520 200L640 {sea}ZM700 {sea}Q770 184 {w} 180V{sea}Z" fill="#0c1226"/>'
-    for _ in range(46):
-        x = r.choice((r.uniform(8, 540), r.uniform(770, 855)))
-        b += f'<rect x="{x:.0f}" y="{r.uniform(202, 209):.0f}" width="2" height="2" fill="#ffd9a0" opacity="{r.uniform(.5, 1):.1f}"/>'
-        b += f'<rect x="{x:.0f}" y="{sea + 3}" width="1.5" height="{r.uniform(6, 20):.0f}" fill="#ffd9a0" opacity=".14"/>'
-    for i in range(34):
-        b += (f'<path class="sea" style="animation-delay:-{r.uniform(0, 6):.1f}s" d="M{r.uniform(420, 800):.0f} {sea + 5 + i * 2.5:.0f}'
-              f'h{r.uniform(10, 46):.0f}" stroke="#ffcfa8" stroke-opacity="{r.uniform(.1, .32):.2f}" stroke-width="1.2"/>')
-    b += pier() + "</g>" + t(36, 72, "Divyansh Jamwal", 38, "#fff", "", 'font-weight="600"')
-    b += t(37, 102, "Backend and infrastructure, mostly in Rust and Go", 16.5, "#c9d2ea")
-    save("night.svg", w, h, "Fireworks over a harbour at night. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go", css, b)
+                      f'd="M{x} {y}Q{(x + ex) / 2:.1f} {(y + ey) / 2 - 3:.1f} {ex:.1f} {ey + reach * .2:.1f}"/>')
+    b += f'<g id="range">{mountains(w, shore)}</g>'
+    for _ in range(54):  # the town along the far bank
+        x = r.choice((r.gauss(610, 60), r.gauss(250, 45), r.uniform(0, w)))
+        up = r.uniform(2, 11)
+        b += f'<circle cx="{x:.0f}" cy="{shore - up:.0f}" r="{r.choice((.7, .9, 1.2))}" fill="#ffd9a0" opacity="{r.uniform(.5, 1):.1f}"/>'
+    b += f'<rect y="{shore}" width="{w}" height="{h - shore}" fill="url(#water)"/>'
+    b += f'<g clip-path="url(#lake)"><use href="#range" transform="translate(0 {shore * 1.72:.1f}) scale(1 -.72)" opacity=".34" filter="url(#soft)"/>'
+    for x, y, size, colour, n, delay in bursts:
+        b += f'<ellipse class="glow" style="animation-delay:{delay}s" cx="{x}" cy="{shore + 40}" rx="{size * .5:.0f}" ry="26" fill="{colour}" filter="url(#bl)"/>'
+    for i in range(70):  # ripples, finer towards the far bank
+        d = r.random() ** 1.4
+        y = shore + 3 + d * (h - shore - 6)
+        tone = r.choice(("#ffcfa8", "#c9b4d8", "#0a1024"))
+        b += (f'<path class="sea" style="animation-delay:-{r.uniform(0, 8):.1f}s" d="M{r.uniform(-10, w):.0f} {y:.1f}h{r.uniform(6, 18) + d * 44:.0f}" '
+              f'stroke="{tone}" stroke-opacity="{r.uniform(.08, .3):.2f}" stroke-width="{.6 + d * 1:.1f}"/>')
+    b += "</g>" + pier(shore, h)
+    b += f'<path d="M0 {h}V318Q46 312 84 326T150 {h}Z" fill="#080c1c"/>' + pines(r, (4, 20, 38, 55, 74, 96), 330, 92)
+    b += f'<path d="M{w} {h}V330Q820 326 796 340T756 {h}Z" fill="#080c1c"/>' + pines(r, (806, 826, 843, 858), 344, 74)
+    b += f'<rect width="{w}" height="{h}" filter="url(#grain)" opacity=".22"/></g>'
+    b += t(36, 66, "Divyansh Jamwal", 36, "#fff8f0", "", 'font-weight="600" letter-spacing="-.4"')
+    b += t(37, 93, "Backend and infrastructure, mostly in Rust and Go", 16, "#ccd2ee")
+    save("night.svg", w, h, "A festival night on a lake below the Dhauladhar mountains. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go", css, b)
 
 
 if __name__ == "__main__":
     night()
     cards()
     lanterns()
-    divider()

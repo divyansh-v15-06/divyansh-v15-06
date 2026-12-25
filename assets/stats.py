@@ -76,11 +76,12 @@ def skyline(info, days):
     weeks = [last[i:i + 7] for i in range(0, len(last), 7)]
     sums = [sum(n for _, n in wk) for wk in weeks]
     css = "@keyframes up{from{transform:translateY(170px)}}.up{animation:up 1.1s cubic-bezier(.2,.8,.3,1) both}@keyframes win{50%{opacity:.25}}.win{animation:win 5s infinite}"
-    b = (f'<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#0a1024"/><stop offset=".6" stop-color="#1c2547"/><stop offset="1" stop-color="#5a3f5c"/></linearGradient>'
+    b = (f'<defs>{art.SCENE}'
          f'<clipPath id="c"><rect width="{w}" height="{ground}"/></clipPath><clipPath id="r"><rect width="{w}" height="{h}" rx="8"/></clipPath></defs>'
-         f'<g clip-path="url(#r)"><rect width="{w}" height="{h}" fill="#0a1024"/><rect width="{w}" height="{ground}" fill="url(#s)"/>')
+         f'<g clip-path="url(#r)"><rect width="{w}" height="{h}" fill="#0a1024"/><rect width="{w}" height="{ground}" fill="url(#sky)"/>')
     for _ in range(60):
         b += f'<circle cx="{r.uniform(0, w):.0f}" cy="{r.uniform(4, 200):.0f}" r="{r.uniform(.4, 1.1):.1f}" fill="#dfe6ff" opacity="{r.uniform(.2, .8):.1f}"/>'
+    b += f'<g opacity=".75">{art.mountains(w, ground)}</g>'
     b += '<g clip-path="url(#c)">'
     step, month = (w - 40) / len(sums), None
     labels = ""
@@ -103,7 +104,7 @@ def skyline(info, days):
     for i, (value, label) in enumerate(facts):
         x = 24 + i * 166
         b += t(x, 48, str(value), 29, C["hot"] if i == 2 else C["fg"], "", 'font-weight="600"') + t(x, 69, label, 13, C["dim"])
-    b += t(w / 2, 321, "each building is one week of contributions", 11.5, C["dim"], "", MID) + "</g>"
+    b += t(w / 2, 321, "each building is one week of contributions", 11.5, C["dim"], "", MID) + f'<rect width="{w}" height="{h}" filter="url(#grain)" opacity=".2"/></g>'
     art.save("skyline.svg", w, h, ", ".join(f"{v} {l}" for v, l in facts), css, b)
 
 
