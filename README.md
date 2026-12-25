@@ -1,6 +1,6 @@
 <img src="assets/night.svg" width="100%" alt="Reze watching fireworks over a harbour at night. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go">
 
-<img align="right" src="https://media.tenor.com/fc9L0LP8Hf4AAAAC/reze-chainsaw-man.gif" width="40%" alt="Reze laughing in the cafe, from Chainsaw Man">
+<img align="right" src="assets/reze.webp" width="40%" alt="Reze smiling on a rainy night, from Chainsaw Man">
 
 I'm a computer science undergrad at NIT Hamirpur (2024 – 2028, CGPA 8.76). I build backend systems in Rust, Go and Node.js, and run three Linux servers for my college with Docker. Right now I'm working on Lookout and Dheere. I also qualified for the Summer of Bitcoin 2026 challenge round, working on PSBTs (BIP-174) and transaction analysis. Also a Reze fan, hence the fireworks.
 
@@ -46,7 +46,11 @@ I'm a computer science undergrad at NIT Hamirpur (2024 – 2028, CGPA 8.76). I b
 
 Co-lead of GDG on Campus NIT Hamirpur, EC coordinator at E-Cell, and project lead for GDG Abyss, a web-based event platform.
 
-### Activity
+### GitHub stats
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/stats-dark.svg"><img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/stats-light.svg" width="100%" alt="GitHub contributions, pull requests, streaks and weekly activity"></picture>
+</p>
 
 <img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/breakout.svg" width="100%" alt="Pac-Man eating my GitHub contribution graph">
 
