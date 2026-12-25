@@ -1,5 +1,4 @@
 """Draws the README artwork. Edit the text here, then run: python3 assets/art.py"""
-import base64
 import json
 import math
 import random
@@ -510,29 +509,8 @@ def cafe():
     save("cafe.svg", w, h, "Deepa the lantern keeper looking out at the moon over coffee, with her cat asleep on the table", css, b)
 
 
-def portrait():
-    """Divyansh's own picture (portrait.webp) in a print frame. The drawing is untouched: the view drifts, lights twinkle, petals fall and the prompt blinks."""
-    r = random.Random(3)
-    w, h = 420, 384
-    data = base64.b64encode((OUT / "portrait.webp").read_bytes()).decode()
-    css = "@keyframes petal{from{transform:translate(0,0) rotate(0)}to{transform:translate(-190px,470px) rotate(400deg)}}.petal{animation:petal 14s linear infinite}"
-    css += "@keyframes view{50%{transform:scale(1.07) translate(-5px,4px)}}.view{transform-origin:210px 190px;animation:view 16s infinite ease-in-out}@keyframes cur{0%,50%{opacity:0}51%,100%{opacity:1}}.cur{opacity:0;animation:cur 1.2s infinite}@keyframes tw{0%,100%{opacity:.05}50%{opacity:.75}}.tw{opacity:.2;animation:tw 4s infinite ease-in-out}"
-    b = f'<clipPath id="r"><rect x="9" y="9" width="{w - 18}" height="{h - 18}" rx="3"/></clipPath><rect width="{w}" height="{h}" rx="7" fill="{PAPER}"/>'
-    b += f'<g clip-path="url(#r)"><g class="view"><image href="data:image/webp;base64,{data}" x="9" y="9" width="{w - 18}" height="{h - 18}" preserveAspectRatio="xMidYMid slice"/>'
-    b += '<rect class="cur" x="365.5" y="173" width="13" height="7.5" fill="#27457d"/>'
-    for x, y in ((32, 98), (48, 120), (81, 121), (24, 28), (100, 35), (366, 44), (402, 92), (380, 115), (399, 120), (372, 146), (64, 30), (330, 24)):
-        b += f'<circle class="tw" style="animation-delay:-{r.uniform(0, 4):.1f}s;animation-duration:{r.uniform(3, 6):.1f}s" cx="{x}" cy="{y}" r="{r.uniform(2, 4.5):.1f}" fill="#eef5ff"/>'
-    b += "</g>"
-    for _ in range(18):
-        long = r.uniform(11, 19)
-        b += (f'<g transform="translate({r.uniform(40, w + 170):.0f} -30) scale({r.choice((.7, 1, 1.3, 2)):.1f})"><path class="petal" style="animation-delay:-{r.uniform(0, long):.1f}s;animation-duration:{long:.1f}s" '
-              f'd="M0-6Q6-2 0 6Q-4 0 0-6Z" fill="#f6faff" opacity="{r.uniform(.6, .95):.2f}"/></g>')
-    save("portrait.svg", w, h, "A dark-haired, green-eyed character resting her chin on her hands in a field of white flowers", css, b + "</g>")
-
-
 if __name__ == "__main__":
     night()
     cards()
     lanterns()
     cafe()
-    portrait()

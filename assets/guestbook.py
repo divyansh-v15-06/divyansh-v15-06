@@ -4,7 +4,6 @@ Usage: GITHUB_TOKEN=... python3 assets/guestbook.py OWNER/REPO OUTPUT_DIR
 A lantern shows up right away, but its message only appears once the issue is labelled "approved".
 To take a lantern down, delete its issue or label it "hidden".
 """
-import base64
 import json
 import os
 import random
@@ -18,7 +17,7 @@ import art
 from art import MID, N, t
 
 PREFIX = "lantern:"
-SHOWN = 13
+SHOWN = 14
 
 
 def fetch(repo):
@@ -74,10 +73,6 @@ def boat(r):
     coat, fold, skin = art.SHAWL, art.FOLD, art.SKIN
     b = '<ellipse cx="0" cy="15" rx="122" ry="9" fill="#0a1416" opacity=".5"/><ellipse cx="-104" cy="16" rx="52" ry="8" fill="#e0a94a" opacity=".25"/><g class="float">'
     b += '<path d="M-116-22Q-122-64-108-78Q-102-82-96-78" fill="none" stroke="#0c181a" stroke-width="3" stroke-linecap="round"/>' + art.lamp(-96, -79, 1.15)
-    # Divyansh's picture, hung as the sail.
-    sail = base64.b64encode((Path(__file__).parent / "sail.webp").read_bytes()).decode()
-    b += '<path d="M-34-8V-146" stroke="#5a4430" stroke-width="3.5" stroke-linecap="round"/><path d="M-80-138H12" stroke="#5a4430" stroke-width="3" stroke-linecap="round"/><path d="M-34-146L-118-34M-34-146L122-36" stroke="#a88a5a" stroke-width=".8"/>'
-    b += f'<g class="sail"><rect x="-76" y="-137" width="84" height="77" fill="{art.PAPER}"/><image href="data:image/webp;base64,{sail}" x="-73" y="-134" width="78" height="71" preserveAspectRatio="xMidYMid slice"/></g>'
     # Far side of the hull, then what it carries.
     b += '<path d="M-122-30Q-60-8 40-9Q92-11 124-36L112-10H-104Z" fill="#241c16"/>'
     for i in range(17):
@@ -103,7 +98,6 @@ def draw(people):
     css = art.LIT + art.LADY + "@keyframes bob{50%{transform:translateY(-3px)}}.bob{animation:bob 5s infinite ease-in-out}" + """
 @keyframes float{0%,100%{transform:translate(0,0) rotate(-.8deg)}50%{transform:translate(-5px,2px) rotate(.8deg)}}.float{animation:float 6s infinite ease-in-out}
 @keyframes row{0%,100%{transform:rotate(9deg)}45%{transform:rotate(-13deg)}70%{transform:rotate(-6deg) translateY(-6px)}}.row{transform-origin:40px -44px;animation:row 3.6s infinite ease-in-out}
-@keyframes sail{0%,100%{transform:skewX(-2deg)}50%{transform:skewX(3deg) scaleY(.98)}}.sail{transform-origin:-34px -138px;animation:sail 5s infinite ease-in-out}
 @keyframes wake{0%,100%{opacity:.2}50%{opacity:1}}.wake{animation:wake 3.6s infinite}
 @keyframes petal{from{transform:translate(0,0) rotate(0)}to{transform:translate(-300px,250px) rotate(420deg)}}.petal{animation:petal 14s linear infinite}
 """
@@ -125,7 +119,7 @@ def draw(people):
         b += t(24, 62, "Be the first to light one.", 13.5, N["dim"])
     # Newest lanterns float closest, and the very newest sits beside the boat. Rows are drawn back to front.
     rows, left = [], people[:SHOWN]
-    for size, y, k, span in ((4, 363, 1.15, 570), (4, 284, .9, 590), (5, 214, .7, 630)):
+    for size, y, k, span in ((4, 363, 1.15, 570), (4, 284, .9, 590), (6, 214, .7, w)):
         rows.append((left[:size][::-1], y, k, span))
         left = left[size:]
     for row, y, k, span in reversed(rows):
