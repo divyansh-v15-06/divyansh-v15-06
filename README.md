@@ -1,8 +1,12 @@
 <img src="assets/night.svg" width="100%" alt="A festival night on a lake below the Dhauladhar mountains. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go">
 
+<img align="right" src="assets/cafe.svg" width="38%" alt="A rainy cafe window at night, with steaming coffee and a white flower">
+
 I'm a computer science undergrad at NIT Hamirpur (2024 – 2028, CGPA 8.76). I build backend systems in Rust, Go and Node.js, and run three Linux servers for my college with Docker. Right now I'm working on Lookout and Dheere. I also qualified for the Summer of Bitcoin 2026 challenge round, working on PSBTs (BIP-174) and transaction analysis. Also a Reze fan.
 
 [LinkedIn](https://www.linkedin.com/in/divyansh-jamwal-95401b341/) · [Email](mailto:divyanshxanshu@gmail.com) · [X](https://x.com/divyansh_ye15) · [LeetCode](https://leetcode.com/u/DivyanshJamwal/)
+
+<br clear="right">
 
 ### Projects
 

@@ -413,7 +413,47 @@ def night():
     save("night.svg", w, h, "A festival night on a lake below the Dhauladhar mountains. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go", css, b)
 
 
+def cafe():
+    """A rainy cafe window: coffee going cold and a white flower in a glass."""
+    r = random.Random(11)
+    w, h, sill = 400, 250, 186
+    css = LIT + """@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(230px)}}.fall{animation:fall 1s linear infinite}
+@keyframes slide{0%{transform:none}35%{transform:translateY(8px)}45%{transform:translateY(46px)}70%{transform:translateY(54px)}100%{transform:translateY(130px);opacity:0}}.slide{animation:slide 9s infinite ease-in}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}30%{opacity:.6}100%{stroke-dashoffset:-60;opacity:0}}.steam{fill:none;stroke:#fff1e0;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:34 90;animation:steam 5s infinite linear both}
+@keyframes nod{50%{transform:rotate(2.5deg)}}.nod{transform-origin:292px 176px;animation:nod 6s infinite ease-in-out}"""
+    b = (f'<defs>{LANTERN}{SCENE}<clipPath id="r"><rect width="{w}" height="{h}" rx="8"/></clipPath><clipPath id="pane"><rect x="14" y="12" width="{w - 28}" height="{sill - 12}"/></clipPath>'
+         '<filter id="far"><feGaussianBlur stdDeviation="1.8"/></filter><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#4a2f38"/><stop offset="1" stop-color="#1d1422"/></linearGradient></defs>'
+         f'<g clip-path="url(#r)"><rect width="{w}" height="{h}" fill="#1a1322"/><g clip-path="url(#pane)"><g filter="url(#far)"><rect width="{w}" height="150" fill="url(#sky)"/>'
+         f'{mountains(w, 140, .8)}<rect y="140" width="{w}" height="60" fill="url(#water)"/>')
+    for _ in range(16):  # town lights, out of focus
+        b += f'<circle cx="{r.uniform(20, 380):.0f}" cy="{r.uniform(128, 140):.0f}" r="{r.uniform(2, 5):.1f}" fill="#ffc98a" opacity="{r.uniform(.25, .6):.2f}"/>'
+    b += "</g>"
+    for _ in range(46):
+        x, y = r.uniform(10, 390), r.uniform(-20, 20)
+        b += f'<path class="fall" style="animation-delay:-{r.uniform(0, 1):.2f}s;animation-duration:{r.uniform(.7, 1.2):.2f}s" d="M{x:.0f} {y:.0f}l-2 {r.uniform(10, 20):.0f}" stroke="#cdd6ff" stroke-opacity="{r.uniform(.12, .35):.2f}"/>'
+    for _ in range(60):
+        b += f'<circle cx="{r.uniform(16, 384):.0f}" cy="{r.uniform(14, 184):.0f}" r="{r.uniform(.6, 1.7):.1f}" fill="#e6ebff" opacity="{r.uniform(.2, .5):.2f}"/>'
+    for _ in range(9):
+        x, y = r.uniform(24, 376), r.uniform(14, 90)
+        b += f'<g class="slide" style="animation-delay:-{r.uniform(0, 9):.1f}s"><path d="M{x:.0f} {y:.0f}v-22" stroke="#e6ebff" stroke-opacity=".16" stroke-width="1.6"/><ellipse cx="{x:.0f}" cy="{y:.0f}" rx="1.8" ry="2.6" fill="#f0f3ff" opacity=".75"/></g>'
+    b += '</g><path d="M14 12H386V186H14ZM138 12V186M262 12V186M14 70H386" fill="none" stroke="#2a1c28" stroke-width="7"/>'
+    b += '<path d="M141 15V186M265 15V186M17 73H386" stroke="#7a4d48" stroke-opacity=".5"/>' + lamp(76, 8, 1.25)
+    b += f'<rect y="{sill}" width="{w}" height="{h - sill}" fill="url(#wood)"/><path d="M0 {sill}H{w}" stroke="#c98a78" stroke-opacity=".6"/><ellipse cx="100" cy="206" rx="110" ry="14" fill="#ffb066" opacity=".12"/>'
+    b += '<path d="M0 212H400M0 234H400" stroke="#120c18" stroke-opacity=".5"/>'
+    for i, d in enumerate(("M170 172c-8-12 8-20 0-34s6-18 2-30", "M182 172c8-12-6-22 2-36s-6-16 0-28", "M176 170c-4-14 6-24 2-40")):
+        b += f'<path class="steam" style="animation-delay:-{i * 1.7:.1f}s" d="{d}"/>'
+    b += '<ellipse cx="177" cy="215" rx="36" ry="6" fill="#d8c5c4"/><ellipse cx="177" cy="213" rx="36" ry="5.500" fill="#f3e4dc"/>'.replace("5.500", "5.5")
+    b += '<path d="M154 180H200Q200 210 177 211Q154 210 154 180Z" fill="#f7eae2"/><path d="M188 181H200Q200 208 180 211Q190 200 188 181Z" fill="#c9aeb4" opacity=".6"/>'
+    b += '<path d="M200 185q13-1 11 9t-15 8" fill="none" stroke="#f3e4dc" stroke-width="3.5"/><ellipse cx="177" cy="180" rx="23" ry="4.5" fill="#f3e4dc"/><ellipse cx="177" cy="180.5" rx="20" ry="3.4" fill="#4b2a24"/>'
+    b += '<g class="nod"><path d="M292 206Q290 170 298 132" fill="none" stroke="#7f9a7c" stroke-width="2.5"/><path d="M293 172q14-14 22-12-6 14-22 14Z" fill="#6d8a70"/><g transform="translate(298 128)">'
+    b += "".join(f'<ellipse cy="-10" rx="5" ry="10" fill="{"#fffaf4" if n % 2 else "#e9dfe8"}" transform="rotate({n * 45})"/>' for n in range(8))
+    b += '<circle r="5" fill="#ffc46b"/></g></g><path d="M277 166H309L305 214H281Z" fill="#cfe0ff" fill-opacity=".2" stroke="#dfe8ff" stroke-opacity=".55"/><path d="M279 184H307L305 213H281Z" fill="#a9c4ff" fill-opacity=".22"/><path d="M283 171l2 36" stroke="#fff" stroke-opacity=".5"/>'
+    b += f'<rect width="{w}" height="{h}" filter="url(#grain)" opacity=".2"/></g>'
+    save("cafe.svg", w, h, "A rainy cafe window at night, with steaming coffee and a white flower", css, b)
+
+
 if __name__ == "__main__":
     night()
     cards()
     lanterns()
+    cafe()
