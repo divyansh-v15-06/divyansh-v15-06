@@ -1,18 +1,19 @@
 <div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:282a36,100:6272a4&height=220&section=header&text=Divyansh%20Jamwal&fontSize=46&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Backend%20Engineer%20%E2%80%94%20Rust%20%C2%B7%20Web3%20%C2%B7%20Cloud%20Infra&descAlignY=58&descSize=17" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:282a36,100:6272a4&height=220&section=header&text=Divyansh%20Jamwal&fontSize=46&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Backend%20Engineer%20%E2%80%94%20Rust%20%C2%B7%20Go%20%C2%B7%20Web3%20%C2%B7%20Cloud%20Infra&descAlignY=58&descSize=17" width="100%" alt="Divyansh Jamwal, Backend Engineer"/>
 
-<a href="https://www.linkedin.com/in/divyansh-jamwal-95401b341/"><img src="https://img.shields.io/badge/LinkedIn-282a36?style=for-the-badge&logo=linkedin&logoColor=bd93f9"/></a>
-<a href="mailto:divyanshxnshu@gmail.com"><img src="https://img.shields.io/badge/Email-282a36?style=for-the-badge&logo=gmail&logoColor=ff79c6"/></a>
-<a href="https://github.com/divyansh-v15-06"><img src="https://img.shields.io/badge/GitHub-282a36?style=for-the-badge&logo=github&logoColor=8be9fd"/></a>
+<a href="https://www.linkedin.com/in/divyansh-jamwal-95401b341/"><img src="https://img.shields.io/badge/LinkedIn-282a36?style=for-the-badge&logo=linkedin&logoColor=bd93f9" alt="LinkedIn"/></a>
+<a href="mailto:divyanshxnshu@gmail.com"><img src="https://img.shields.io/badge/Email-282a36?style=for-the-badge&logo=gmail&logoColor=ff79c6" alt="Email"/></a>
+<a href="https://x.com/divyansh_ye15"><img src="https://img.shields.io/badge/Twitter-282a36?style=for-the-badge&logo=x&logoColor=8be9fd" alt="Twitter"/></a>
+<a href="https://leetcode.com/u/DivyanshJamwal/"><img src="https://img.shields.io/badge/LeetCode-282a36?style=for-the-badge&logo=leetcode&logoColor=ffb86c" alt="LeetCode"/></a>
 <br/>
-<img src="https://img.shields.io/badge/₿_Summer_of_Bitcoin_2026-Challenge_Round_Qualified-282a36?style=for-the-badge&logoColor=F7931A"/>
+<img src="https://img.shields.io/badge/Summer_of_Bitcoin_2026-Challenge_Round_Qualified-282a36?style=for-the-badge&logo=bitcoin&logoColor=F7931A" alt="Summer of Bitcoin 2026, Challenge Round Qualified"/>
 <br/><br/>
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=BD93F9&center=true&vCenter=true&width=600&lines=Rust+%2B+Axum+Backend+Engineer;Web3+%26+Blockchain+Tooling+Builder;Cloud%2FDevOps+%E2%80%A2+Kubernetes+%E2%80%A2+GitOps" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=BD93F9&center=true&vCenter=true&width=600&lines=Rust+%2B+Go+Backend+Engineer;Web3+%26+Blockchain+Tooling+Builder;Cloud%2FDevOps+%E2%80%A2+Docker+%E2%80%A2+Linux;I+keep+three+college+servers+alive" alt="Rust and Go backend engineer, Web3 tooling builder, Cloud and DevOps"/>
 </div>
 
 <br/>
 
-### 👋 About Me
+### About Me
 
 ```rust
 struct Divyansh {
@@ -20,6 +21,7 @@ struct Divyansh {
     role:      &'static str,
     focus:     Vec<&'static str>,
     currently: &'static str,
+    fan_of:    &'static str,
 }
 
 impl Divyansh {
@@ -28,124 +30,121 @@ impl Divyansh {
             education: "B.Tech CSE, NIT Hamirpur",
             role:      "Backend & Infrastructure Engineer",
             focus:     vec!["Rust", "Web3 tooling", "Cloud & DevOps", "Bitcoin protocol"],
-            currently: "Building CMS Web for NIT Hamirpur's Estate Office",
+            currently: "Building Lookout and Dheere",
+            fan_of:    "Reze",
         }
     }
 }
 ```
 
-- 🎓 CS undergrad at **NIT Hamirpur** (2024 – 2028), CGPA 8.76/10
-- 🦀 Build backend systems in **Rust (Axum/Actix-Web)**, **Node.js**, and **Go**
-- ⛓️ Work across **Ethereum, Solana, Cosmos, Aptos, Sui, Polkadot, Bitcoin & Starknet**
-- ₿ Qualified for **Summer of Bitcoin 2026** — PSBT (BIP-174) & transaction analysis
-- 🛠️ Contribute to **JoinMarket, Nostr Components, Bitcoin Connect & Zeus Wallet**
+<!--
+Reze GIF: upload it to this repo as reze.gif, then move the next line out of this comment.
+<img align="right" src="reze.gif" width="28%" alt="Reze"/>
+-->
 
-<br/>
+- CS undergrad at **NIT Hamirpur** (2024 – 2028), CGPA 8.76/10
+- Build backend systems in **Rust (Axum)**, **Go**, and **Node.js**
+- Run **three Linux servers** for my college with **Docker**
+- Work across **Ethereum, Solana, Cosmos, Aptos, Sui, Polkadot, Bitcoin, Starknet & Stellar**
+- Qualified for the **Summer of Bitcoin 2026** challenge round — PSBT (BIP-174) & transaction analysis
 
-### 🚀 Featured Projects
+<br clear="right"/>
 
-**🔗 [ChainMerge SDK](https://github.com/divyansh-v15-06/ChainMerge)** — Universal Web3 Decoding Layer · published on [npm](https://www.npmjs.com/package/chainmerge-sdk) & [PyPI](https://pypi.org/project/chainmerge-sdk/)
+### Featured Projects
 
-Unified transaction decoding across **8+ chains** (Ethereum, Solana, Cosmos, Aptos, Sui, Polkadot, Bitcoin, Starknet) through a normalized schema, with Rust decoders behind an Axum API plus TS/Python SDKs and AI-assisted transaction-intent classification.
+**[ChainMerge SDK](https://github.com/divyansh-v15-06/ChainMerge)** — Universal Web3 Decoding Layer · published on [npm](https://www.npmjs.com/package/chainmerge-sdk) & [PyPI](https://pypi.org/project/chainmerge-sdk/)
+
+Decodes transactions from **8 chains** (Ethereum, Solana, Cosmos, Aptos, Sui, Polkadot, Bitcoin, Starknet) into one normalized schema, with Rust decoders behind an Axum API, TypeScript and Python SDKs, and AI-assisted intent classification.
 
 `Rust` `Axum` `TypeScript` `Python`
 
-**🐘 [Wildlife Conservation Geofencing](https://github.com/divyansh-v15-06/geo-fencing-GDG)** — Real-time IoT Tracking Platform
+**[Lookout](https://github.com/divyansh-v15-06/Watchtower)** — Watchtower for Stellar Payment Channels · [demo video](https://youtu.be/FmVGo_xaJas)
 
-Geofence-based animal tracking with boundary-breach detection, GPS collar telemetry over WebSockets, and live OpenStreetMap/Leaflet dashboards for fence creation and route simulation.
+Settles a payment channel for you when your server is down, so the payer can't take back money you already earned. A vault contract holds the authority to settle, so the watchtower never needs your secret key. Runs on testnet.
 
-`Rust` `Next.js` `SQLite` `Leaflet`
+`Rust` `Soroban` `TypeScript` `SQLite`
 
-**🏗️ [CMS Web](https://github.com/divyansh-v15-06/cms-webb)** — Complaint Management System for NIT Hamirpur · 🚧 in progress
+**[Atlas](https://github.com/divyansh-v15-06/atlas)** — Department & Research Portal for NIT Hamirpur · [live](https://tempcse.nith.ac.in)
 
-Official complaint-management platform for the Estate Office — role-based auth across complainants/engineers/admins, full complaint lifecycle tracking, and department-wise dashboards.
+One platform for **14 departments**: faculty profiles, publications, patents and projects, with role-based access, audit logs and institute-wide reporting.
 
-`Go` `PostgreSQL` `RBAC`
+`Go` `Next.js` `PostgreSQL` `Nginx`
+
+**[Pipedream](https://github.com/divyansh-v15-06/pipedream)** — Reinforcement Learning for LLVM Pass Ordering
+
+Trains a PPO agent to choose which LLVM optimization pass to run next for a given program, and compares it against `-O2`, `-O3`, `-Oz` and search baselines.
+
+`Python` `PPO` `LLVM` `Docker`
 
 <br/>
 
-### 🌐 Open Source
+### More Projects
+
+| Project | What it does | Stack |
+|---|---|---|
+| **[Dheere](https://github.com/divyansh-v15-06/Dheere)** | Moves a science textbook page from Hindi to English, one step at a time | `Python` `FastAPI` |
+| **[PLANT//OS](https://github.com/divyansh-v15-06/PLANT-OS)** | Simulated dairy plant with virtual PLCs and a control backend | `Go` `Python` `Modbus` |
+| **[Pulse](https://github.com/divyansh-v15-06/pulse)** | Finds unclaimed prediction market winnings and reuses them, on testnet | `TypeScript` `Solidity` |
+| **[LinuxQuest](https://github.com/divyansh-v15-06/linux)** | Learn Linux through a story-driven CTF, in development | `Go` `TypeScript` |
+
+<br/>
+
+### Open Source
 
 | Project | Contribution |
 |---|---|
-| **JoinMarket** | Cross-platform Windows support via Node.js tooling |
-| **Nostr Components** | Keyboard accessibility & WCAG-compliant navigation |
-| **Bitcoin Connect** | Lifecycle cleanup & accessibility fixes in wallet UI |
-| **Zeus Wallet** | Contributor onboarding docs & Windows dev workflow |
+| **[Nostr Components](https://github.com/saiy2k/nostr-components)** | Keyboard accessibility for the follow button ([#51](https://github.com/saiy2k/nostr-components/pull/51)) and install docs ([#49](https://github.com/saiy2k/nostr-components/pull/49)) |
 
 <br/>
 
-### 🧰 Skills
+### Skills
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=rust,py,cpp,js,ts,solidity,bash,nodejs,express,flask,react,nextjs,go&theme=dark" />
+<img src="https://skillicons.dev/icons?i=rust,py,cpp,js,ts,solidity,bash,nodejs,express,flask,react,nextjs,go&theme=dark" alt="Rust, Python, C++, JavaScript, TypeScript, Solidity, Bash, Node.js, Express, Flask, React, Next.js, Go"/>
 <br/><br/>
-<img src="https://skillicons.dev/icons?i=linux,aws,gcp,terraform,docker,kubernetes,postgres,sqlite,git,github&theme=dark" />
+<img src="https://skillicons.dev/icons?i=linux,aws,gcp,terraform,docker,kubernetes,nginx,jenkins,githubactions,postgres,sqlite,git,github&theme=dark" alt="Linux, AWS, Google Cloud, Terraform, Docker, Kubernetes, Nginx, Jenkins, GitHub Actions, PostgreSQL, SQLite, Git, GitHub"/>
 <br/><br/>
-<img src="https://img.shields.io/badge/Bitcoin%20PSBT-282a36?style=flat-square&logo=bitcoin&logoColor=F7931A"/> <img src="https://img.shields.io/badge/Aptos%20Move-282a36?style=flat-square&logo=aptos&logoColor=8be9fd"/> <img src="https://img.shields.io/badge/IPFS-282a36?style=flat-square&logo=ipfs&logoColor=50fa7b"/> <img src="https://img.shields.io/badge/Hardhat-282a36?style=flat-square&logo=ethereum&logoColor=f1fa8c"/>
+<img src="https://img.shields.io/badge/Bitcoin%20PSBT-282a36?style=flat-square&logo=bitcoin&logoColor=F7931A" alt="Bitcoin PSBT"/> <img src="https://img.shields.io/badge/Aptos%20Move-282a36?style=flat-square&logo=aptos&logoColor=8be9fd" alt="Aptos Move"/> <img src="https://img.shields.io/badge/Stellar%20Soroban-282a36?style=flat-square&logo=stellar&logoColor=f8f8f2" alt="Stellar Soroban"/> <img src="https://img.shields.io/badge/IPFS-282a36?style=flat-square&logo=ipfs&logoColor=50fa7b" alt="IPFS"/> <img src="https://img.shields.io/badge/Hardhat-282a36?style=flat-square&logo=ethereum&logoColor=f1fa8c" alt="Hardhat"/>
 
 </div>
 
 <br/>
 
-### 🏆 Leadership
+### Leadership
 
+- **Co-Lead**, GDG on Campus NIT Hamirpur — developer workshops & events
 - **EC Coordinator**, E-Cell NIT Hamirpur — entrepreneurship event operations
-- **Core Volunteer**, GDG Genesis — developer workshops & event ops
 - **Project Lead**, GDG Abyss — built a web-based event engagement platform
 
 <br/>
 
-### 🕹️ Contribution Breakout
+### Contributions
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/breakout.svg" width="100%" />
+<img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/breakout.svg" width="100%" alt="Pac-Man eating my GitHub contribution graph"/>
 
 </div>
 
 <br/>
 
-### ⏱️ Weekly Coding Activity
-
-<!--START_SECTION:waka-->
-<!--END_SECTION:waka-->
-
-<br/>
-
-### 📊 Stats
+### Stats
 
 <div align="center">
 
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=divyansh-v15-06&show_icons=true&theme=dracula&hide_border=true&count_private=true" />
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=divyansh-v15-06&layout=compact&theme=dracula&hide_border=true" />
+<img height="195" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=divyansh-v15-06&theme=dracula" alt="GitHub stats"/>
+<img height="195" src="https://streak-stats.demolab.com/?user=divyansh-v15-06&theme=dracula&hide_border=true" alt="GitHub streak"/>
 
-<br/>
+<br/><br/>
 
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=divyansh-v15-06&theme=dracula&hide_border=true" />
-
-<br/>
-
-<img width="850" src="https://leetcard.jacoblin.cool/DivyanshJamwal?ext=heatmap&font=baloo2&colors=282a36,44475a,f8f8f2,6272a4,50fa7b,f1fa8c,ff5555,bd93f9" />
+<a href="https://leetcode.com/u/DivyanshJamwal/"><img width="600" src="https://leetcard.jacoblin.cool/DivyanshJamwal?ext=heatmap&font=baloo2&colors=282a36,44475a,f8f8f2,6272a4,50fa7b,f1fa8c,ff5555,bd93f9" alt="LeetCode progress and heatmap"/></a>
 
 </div>
 
 <br/>
 
-<br/>
-
-### 🎧 Now Playing
-
-<div align="center">
-
-[![spotify-github-profile](https://spotify-github-profile.kittinanx.com/api/view?uid=31unfv6ieqsjilshm5tpapyxolfy&cover_image=true&theme=spotify-embed&show_offline=true&background_color=000000&interchange=true&profanity=true&hide_remaster=true&mode=dark&bar_color=0a0a0a&bar_color_cover=false)](https://spotify-github-profile.kittinanx.com/api/view?uid=31unfv6ieqsjilshm5tpapyxolfy&redirect=true)
-
-</div>
-
-<br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6272a4,100:282a36&height=130&section=footer" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6272a4,100:282a36&height=130&section=footer" width="100%" alt=""/>
 
 <div align="center">
 
