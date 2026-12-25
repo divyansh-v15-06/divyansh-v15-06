@@ -49,11 +49,15 @@ Co-lead of GDG on Campus NIT Hamirpur, EC coordinator at E-Cell, and project lea
 ### GitHub stats
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/stats-dark.svg"><img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/stats-light.svg" width="100%" alt="GitHub contributions, pull requests, streaks and weekly activity"></picture>
+<img width="300" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=divyansh-v15-06&theme=dracula" alt="GitHub stats">
+<img width="448" src="https://streak-stats.demolab.com/?user=divyansh-v15-06&theme=dracula&hide_border=true" alt="GitHub streak">
+<img width="752" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=divyansh-v15-06&theme=dracula" alt="Graph of contributions over the last year">
+<img width="374" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=divyansh-v15-06&theme=dracula" alt="Top languages by repository">
+<img width="374" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=divyansh-v15-06&theme=dracula&utcOffset=5.5" alt="Commits by hour of the day">
 </p>
 
 <img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/breakout.svg" width="100%" alt="Pac-Man eating my GitHub contribution graph">
 
 <p align="center">
-<a href="https://leetcode.com/u/DivyanshJamwal/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://leetcard.jacoblin.cool/DivyanshJamwal?ext=heatmap&amp;theme=dark"><img src="https://leetcard.jacoblin.cool/DivyanshJamwal?ext=heatmap&amp;theme=light" width="500" alt="LeetCode progress and heatmap"></picture></a>
+<a href="https://leetcode.com/u/DivyanshJamwal/"><img width="600" src="https://leetcard.jacoblin.cool/DivyanshJamwal?ext=heatmap&font=baloo2&colors=282a36,44475a,f8f8f2,6272a4,50fa7b,f1fa8c,ff5555,bd93f9" alt="LeetCode progress and heatmap"></a>
 </p>

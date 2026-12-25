@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: [".github/workflows/contribution-graph-art.yml", "assets/stats.py"]
+    paths: [".github/workflows/contribution-graph-art.yml"]
 
 jobs:
   generate:
@@ -29,11 +29,6 @@ jobs:
           mkdir -p /tmp/pacman-images
           cp dist/pacman-contribution-graph-dark.svg /tmp/pacman-images/breakout.svg
 
-      - name: Draw stats card
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 assets/stats.py "${{ github.repository_owner }}" /tmp/pacman-images
-
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
@@ -43,7 +38,7 @@ jobs:
         run: |
           git checkout --orphan output
           git rm -rf .
-          mv /tmp/pacman-images/*.svg .
-          git add ./*.svg
-          git commit -m "chore: update contribution and stats SVGs" || echo "No changes to commit"
+          mv /tmp/pacman-images/breakout.svg breakout.svg
+          git add breakout.svg
+          git commit -m "chore: update Pac-Man contribution SVG" || echo "No changes to commit"
           git push --force origin output
