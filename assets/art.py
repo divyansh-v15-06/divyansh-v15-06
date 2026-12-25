@@ -9,10 +9,8 @@ from pathlib import Path
 OUT = Path(__file__).parent
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans','Noto Sans Devanagari',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace"
-THEMES = {
-    "dark": dict(bg="#0d1117", art="#151b23", line="#3d444d", fg="#f0f6fc", dim="#9198a1", hot="#ff9166"),
-    "light": dict(bg="#ffffff", art="#f6f8fa", line="#c8d1da", fg="#1f2328", dim="#59636e", hot="#bc4c00"),
-}
+# One night palette for the whole page.
+C = dict(bg="#10162c", art="#182040", line="#343e6b", fg="#f4eef6", dim="#aab0d3", hot="#ffb074")
 STILL = "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
 MID = 'text-anchor="middle"'
 END = 'text-anchor="end"'
@@ -221,28 +219,42 @@ def face(prefix, c, scene, title, stack, l1, l2):
 def cards():
     info = {card[1]: card for card in CARDS}
     for n, (a, z) in enumerate(SLOTS, 1):
-        for theme, c in THEMES.items():
-            css1, front = face("a-", c, *info[a])
-            css2, back = face("z-", c, *info[z])
-            when = f'style="animation-delay:{(n - 1) * .15:.2f}s"'
-            save(f"projects-{n}-{theme}.svg", 390, 208, f"{a} and {z}", css1 + css2 + FLIP,
-                 f'<g class="front" {when}>{front}</g><g class="back" {when}>{back}</g>')
+        css1, front = face("a-", C, *info[a])
+        css2, back = face("z-", C, *info[z])
+        when = f'style="animation-delay:{(n - 1) * .15:.2f}s"'
+        save(f"projects-{n}.svg", 390, 208, f"{a} and {z}", css1 + css2 + FLIP,
+             f'<g class="front" {when}>{front}</g><g class="back" {when}>{back}</g>')
+
+
+LANTERN = ('<radialGradient id="halo"><stop stop-color="#ffb066" stop-opacity=".55"/><stop offset="1" stop-color="#ffb066" stop-opacity="0"/></radialGradient>'
+           '<radialGradient id="paper" cy=".6"><stop stop-color="#ffe9b8"/><stop offset="1" stop-color="#ff9a5c"/></radialGradient>')
+LIT = "@keyframes lit{50%{opacity:.5}}.lit{animation:lit 4s infinite ease-in-out}"
+
+
+def lamp(x, y, k, delay=0):
+    """A small paper lantern hanging from (x, y)."""
+    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({k})"><circle class="lit" style="animation-delay:-{delay:.1f}s" cy="17" r="26" fill="url(#halo)"/>'
+            '<path d="M0 0V7" stroke="#7b739a" stroke-width="1.5"/><rect x="-10" y="7" width="20" height="20" rx="8" fill="url(#paper)"/>'
+            '<path d="M-5 7H5M-5 27H5" stroke="#3a2430" stroke-width="2.5"/></g>')
 
 
 def pier():
-    """Someone watching from the pier, seen from behind. A nod to Reze: the bun, the choker, the pin."""
-    b = '<path d="M0 270H470V277H0Z" fill="#0a0d1c"/><path d="M0 270H470" stroke="#6d5570" stroke-width="1"/>'
+    """An empty pier with one lantern left burning."""
+    b = '<path d="M0 270H470V277H0Z" fill="#0a0d1c"/><path d="M0 270H470" stroke="#6d5570"/>'
     b += "".join(f'<rect x="{x}" y="277" width="7" height="23" fill="#0a0d1c"/>' for x in range(30, 470, 72))
-    b += '<g transform="translate(410 270)">'
-    b += '<path d="M-7-40L-6-3H-1L-.5-40ZM.5-40L1-3H6L7-40Z" fill="#b58f96"/><path d="M-7-5H-.5V0H-8ZM.5-5H7L8 0H.5Z" fill="#14101f"/>'
-    b += '<path d="M-10-66Q0-63 10-66L14-34Q0-30-14-34Z" fill="#231c38"/>'
-    b += '<path d="M-14-88Q-18-72-15-55L-12-55Q-13-70-9-82ZM14-88Q18-72 15-55L12-55Q13-70 9-82Z" fill="#b58f96"/>'
-    b += '<path d="M-4-95Q-13-92-15-86L-15-77-10-76-10-64Q0-61 10-64L10-76 15-77 15-86Q13-92 4-95Z" fill="#d9cbd8"/>'
-    b += '<path d="M-3.5-101H3.500V-93Q0-91-3.5-93Z" fill="#b58f96"/><path d="M-4-97.500H4V-94.500H-4Z" fill="#0d0a16"/>'
-    b += '<circle cx="6.2" cy="-94.5" r="2" fill="none" stroke="#ffcf9a" stroke-width="1"/>'
-    b += '<path class="hair" d="M0-124C-11-124-13-114-12-106Q-12-99-9-97Q-6-100-3-97.500Q0-100 3-97.500Q6-100 9-97Q12-99 12-106C13-114 11-124 0-124Z" fill="#3a2550"/>'
-    b += '<circle cx="1" cy="-121" r="6" fill="#452c5f"/><path d="M4-126Q8-122 6-117M9-119Q13-112 11-101" fill="none" stroke="#ffb37a" stroke-opacity=".75" stroke-width="1.2"/>'
-    return b + '<path d="M13-89Q16.5-86 16-76M12-60L14-36" fill="none" stroke="#ffb37a" stroke-opacity=".7" stroke-width="1.2"/></g>'
+    b += '<path d="M446 270V186Q446 178 438 178H424" fill="none" stroke="#0a0d1c" stroke-width="4" stroke-linecap="round"/>'
+    return b + '<ellipse cx="424" cy="271" rx="44" ry="4" fill="#ffb066" opacity=".28"/>' + lamp(424, 179, 1.35)
+
+
+def divider():
+    """A string of lanterns between sections."""
+    b, w = f"<defs>{LANTERN}</defs>" + '<path d="M0 6Q215 34 430 6T860 6" fill="none" stroke="#7b739a" stroke-width="1.5"/>', 860
+    b = b.replace("T860 6", "Q645 34 860 6")
+    for i in range(12):
+        x = (i + .5) * w / 12
+        u = (x % 430) / 430
+        b += lamp(x, 6 + 56 * u * (1 - u), .8, i * 1.3 % 4)
+    save("divider.svg", w, 54, "", LIT, b)
 
 
 STACK = (
@@ -259,8 +271,7 @@ def lanterns():
     r = random.Random(4)
     w, row = 860, 124
     h = row * len(STACK) + 22
-    css = """@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}.sway{animation:sway 5s infinite ease-in-out}
-@keyframes lit{50%{opacity:.55}}.lit{animation:lit 4s infinite ease-in-out}"""
+    css = """@keyframes lit{50%{opacity:.55}}.lit{animation:lit 4s infinite ease-in-out}"""
     b = f'''<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a1024"/><stop offset="1" stop-color="#2a2547"/></linearGradient>
 <radialGradient id="halo"><stop stop-color="#ffb066" stop-opacity=".5"/><stop offset="1" stop-color="#ffb066" stop-opacity="0"/></radialGradient>
 <radialGradient id="l0" cy=".6"><stop stop-color="#ffe9b8"/><stop offset="1" stop-color="#ff9a5c"/></radialGradient>
@@ -277,7 +288,7 @@ def lanterns():
             x = w * (j + .5) / n
             y = top + 4 * sag * (x / w) * (1 - x / w)
             when = f'style="animation-delay:-{r.uniform(0, 5):.1f}s"'
-            b += f'<g transform="translate({x:.1f} {y:.1f})"><g class="sway" {when}><circle class="lit" {when} cy="39" r="46" fill="url(#halo)"/>'
+            b += f'<g transform="translate({x:.1f} {y:.1f})"><g><circle class="lit" {when} cy="39" r="46" fill="url(#halo)"/>'
             b += '<path d="M0 0V12" stroke="#6b6385" stroke-width="1.5"/>'
             b += f'<rect x="-26" y="15" width="52" height="48" rx="19" fill="url(#l{(i + j) % 3})"/>'
             b += '<path d="M-22 26Q0 30 22 26M-22 52Q0 56 22 52" fill="none" stroke="#7a3b22" stroke-opacity=".22"/>'
@@ -294,12 +305,12 @@ def night():
     """Header: summer fireworks over a harbour."""
     r = random.Random(15)
     w, h, sea = 860, 300, 212
-    css = """@keyframes ray{0%{stroke-dashoffset:14;opacity:0}4%{opacity:1}26%{stroke-dashoffset:-72;opacity:.9}40%,100%{stroke-dashoffset:-92;opacity:0}}
+    css = LIT + """@keyframes ray{0%{stroke-dashoffset:14;opacity:0}4%{opacity:1}26%{stroke-dashoffset:-72;opacity:.9}40%,100%{stroke-dashoffset:-92;opacity:0}}
 .ray{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:13 300;stroke-dashoffset:-60;animation:ray 7s cubic-bezier(.1,.6,.3,1) infinite both}
 @keyframes glow{0%{opacity:0}6%{opacity:.5}36%,100%{opacity:0}}.glow{opacity:.3;animation:glow 7s infinite both}
 @keyframes tw{50%{opacity:.25}}.tw{animation:tw 4s infinite}
 @keyframes sea{50%{transform:translateX(12px)}}.sea{animation:sea 6s infinite ease-in-out}"""
-    b = f'''<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a1024"/><stop offset=".62" stop-color="#1c2547"/><stop offset="1" stop-color="#5a3f5c"/></linearGradient>
+    b = f'''<defs>{LANTERN}<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a1024"/><stop offset=".62" stop-color="#1c2547"/><stop offset="1" stop-color="#5a3f5c"/></linearGradient>
 <linearGradient id="water" x2="0" y2="1"><stop stop-color="#3a3150"/><stop offset="1" stop-color="#0a1024"/></linearGradient>
 <clipPath id="r"><rect width="{w}" height="{h}" rx="8"/></clipPath>
 <filter id="bl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="16"/></filter></defs>
@@ -331,10 +342,11 @@ def night():
               f'h{r.uniform(10, 46):.0f}" stroke="#ffcfa8" stroke-opacity="{r.uniform(.1, .32):.2f}" stroke-width="1.2"/>')
     b += pier() + "</g>" + t(36, 72, "Divyansh Jamwal", 38, "#fff", "", 'font-weight="600"')
     b += t(37, 102, "Backend and infrastructure, mostly in Rust and Go", 16.5, "#c9d2ea")
-    save("night.svg", w, h, "Reze watching fireworks over a harbour at night. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go", css, b)
+    save("night.svg", w, h, "Fireworks over a harbour at night. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go", css, b)
 
 
 if __name__ == "__main__":
     night()
     cards()
     lanterns()
+    divider()
