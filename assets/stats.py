@@ -13,7 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 import art
-from art import C, END, MID, t
+from art import C, END, MID, N, t
 
 # Repositories to leave out of "Latest work", and nicer names for the rest.
 HIDDEN = {"achievements-vault", "ok", "aisp", "sanjay", "neetcode-submissions", "tempcsebase"}
@@ -60,7 +60,7 @@ def streaks(counts):
 
 def panel(w, h, title=""):
     b = f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="8" fill="{C["bg"]}" stroke="{C["line"]}"/>'
-    return b + (t(18, 32, title, 15, C["fg"], "", 'font-weight="600"') if title else "")
+    return b + (t(18, 33, title, 17, C["fg"], "s", 'font-weight="700"') if title else "")
 
 
 def skyline(info, days):
@@ -78,9 +78,9 @@ def skyline(info, days):
     css = "@keyframes up{from{transform:translateY(170px)}}.up{animation:up 1.1s cubic-bezier(.2,.8,.3,1) both}@keyframes win{50%{opacity:.25}}.win{animation:win 5s infinite}"
     b = (f'<defs>{art.SCENE}'
          f'<clipPath id="c"><rect width="{w}" height="{ground}"/></clipPath><clipPath id="r"><rect width="{w}" height="{h}" rx="8"/></clipPath></defs>'
-         f'<g clip-path="url(#r)"><rect width="{w}" height="{h}" fill="#0a1024"/><rect width="{w}" height="{ground}" fill="url(#sky)"/>')
+         f'<g clip-path="url(#r)"><rect width="{w}" height="{h}" fill="#12242a"/><rect width="{w}" height="{ground}" fill="url(#sky)"/>')
     for _ in range(60):
-        b += f'<circle cx="{r.uniform(0, w):.0f}" cy="{r.uniform(4, 200):.0f}" r="{r.uniform(.4, 1.1):.1f}" fill="#dfe6ff" opacity="{r.uniform(.2, .8):.1f}"/>'
+        b += f'<circle cx="{r.uniform(0, w):.0f}" cy="{r.uniform(4, 200):.0f}" r="{r.uniform(.4, 1.1):.1f}" fill="#efe8d6" opacity="{r.uniform(.2, .8):.1f}"/>'
     b += f'<g opacity=".75">{art.mountains(w, ground)}</g>'
     b += '<g clip-path="url(#c)">'
     step, month = (w - 40) / len(sums), None
@@ -89,22 +89,22 @@ def skyline(info, days):
         x, bw = 20 + i * step, step - 2
         # Square root keeps quiet weeks visible next to the busiest one.
         tall = 5 + 145 * math.sqrt(v / (max(sums) or 1))
-        b += f'<g class="up" style="animation-delay:{i * .015:.2f}s"><rect x="{x:.1f}" y="{ground - tall:.1f}" width="{bw:.1f}" height="{tall:.1f}" fill="{"#0d1330" if i % 2 else "#121a3d"}"/>'
+        b += f'<g class="up" style="animation-delay:{i * .015:.2f}s"><rect x="{x:.1f}" y="{ground - tall:.1f}" width="{bw:.1f}" height="{tall:.1f}" fill="{"#101f22" if i % 2 else "#182d30"}"/>'
         for k in range(int((tall - 6) // 9)):
             for side in (2.6, 8.2):
                 if r.random() < .72:
                     cls = f' class="win" style="animation-delay:-{r.uniform(0, 5):.1f}s"' if r.random() < .15 else ""
-                    b += f'<rect{cls} x="{x + side:.1f}" y="{ground - tall + 5 + k * 9:.1f}" width="3" height="4" fill="{r.choice(("#ffb074", "#ffd9a0", "#ffe9b8"))}"/>'
+                    b += f'<rect{cls} x="{x + side:.1f}" y="{ground - tall + 5 + k * 9:.1f}" width="3" height="4" fill="{r.choice(("#e0a94a", "#edc877", "#f3dfae"))}"/>'
         b += "</g>"
         if wk[0][0].month != month:
             if month is not None and i < len(sums) - 1:
-                labels += t(round(x, 1), 303, f"{wk[0][0]:%b}", 11.5, C["dim"])
+                labels += t(round(x, 1), 303, f"{wk[0][0]:%b}", 11.5, N["dim"])
             month = wk[0][0].month
-    b += "</g>" + f'<path d="M0 {ground}H{w}" stroke="#6d5570"/>' + labels
+    b += "</g>" + f'<path d="M0 {ground}H{w}" stroke="#a88a5a"/>' + labels
     for i, (value, label) in enumerate(facts):
         x = 24 + i * 166
-        b += t(x, 48, str(value), 29, C["hot"] if i == 2 else C["fg"], "", 'font-weight="600"') + t(x, 69, label, 13, C["dim"])
-    b += t(w / 2, 321, "each building is one week of contributions", 11.5, C["dim"], "", MID) + f'<rect width="{w}" height="{h}" filter="url(#grain)" opacity=".2"/></g>'
+        b += t(x, 48, str(value), 29, N["hot"] if i == 2 else N["fg"], "", 'font-weight="600"') + t(x, 69, label, 13, N["dim"])
+    b += t(w / 2, 321, "each building is one week of contributions", 11.5, N["dim"], "", MID) + f'<rect width="{w}" height="{h}" filter="url(#grain)" opacity=".2"/></g>'
     art.save("skyline.svg", w, h, ", ".join(f"{v} {l}" for v, l in facts), css, b)
 
 
@@ -114,7 +114,7 @@ def languages(info):
     rest = sum(langs.values()) - sum(n for _, n in top)
     if rest:
         top.append(("Other", rest))
-    total, tones = sum(langs.values()), ("#ffb074", "#ee6f5e", "#ffe0a8", "#b78fd6", "#7d8fe0", "#4b568c")
+    total, tones = sum(langs.values()), ("#bf4f2e", "#d9a441", "#3f6361", "#2c4560", "#8fa596", "#b9ab86")
     b, at, size = panel(420, 210, "Languages, by repository"), 0, 2 * math.pi * 52
     for i, (name, n) in enumerate(top):
         part = n / total * size
@@ -134,7 +134,7 @@ def weekdays(days):
     b, top = panel(420, 210, "Busiest days of the week"), max(sums) or 1
     for i, (name, v) in enumerate(zip("Mon Tue Wed Thu Fri Sat Sun".split(), sums)):
         x, tall = 24 + i * 54.5, max(2, 98 * v / top)
-        b += f'<rect x="{x}" y="{176 - tall:.1f}" width="42" height="{tall:.1f}" rx="4" fill="{C["hot"] if v == top else "#59649c"}"/>'
+        b += f'<rect x="{x}" y="{176 - tall:.1f}" width="42" height="{tall:.1f}" rx="4" fill="{C["hot"] if v == top else "#3f6361"}"/>'
         b += t(x + 21, round(169 - tall, 1), str(v), 12, C["fg"], "", MID) + t(x + 21, 195, name, 12, C["dim"], "", MID)
     art.save("weekdays.svg", 420, 210, "Contributions by weekday over the last year", "", b)
 

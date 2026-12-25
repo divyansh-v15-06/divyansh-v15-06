@@ -1,6 +1,6 @@
-<img src="assets/night.svg" width="100%" alt="A festival night on a lake below the Dhauladhar mountains. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go">
+<img src="assets/night.svg" width="100%" alt="A moonlit night on a lake below the Dhauladhar mountains. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go">
 
-<img align="right" src="assets/cafe.svg" width="38%" alt="Deepa the lantern keeper drinking coffee by a rainy window, with her cat asleep on the table">
+<img align="right" src="assets/cafe.svg" width="38%" alt="Deepa the lantern keeper looking out at the moon over coffee, with her cat asleep on the table">
 
 I'm a computer science undergrad at NIT Hamirpur (2024 – 2028, CGPA 8.76). I build backend systems in Rust, Go and Node.js, and run three Linux servers for my college with Docker. Right now I'm working on Lookout and Dheere. I also qualified for the Summer of Bitcoin 2026 challenge round, working on PSBTs (BIP-174) and transaction analysis. Also a Reze fan.
 
@@ -58,7 +58,7 @@ Co-lead of GDG on Campus NIT Hamirpur, EC coordinator at E-Cell, and project lea
 </p>
 
 <p align="center">
-<a href="https://leetcode.com/u/DivyanshJamwal/"><img width="600" src="https://leetcard.jacoblin.cool/DivyanshJamwal?ext=heatmap&colors=10162c,343e6b,f4eef6,aab0d3,ffb074,ffe0a8,ee6f5e,b78fd6" alt="LeetCode progress and heatmap"></a>
+<a href="https://leetcode.com/u/DivyanshJamwal/"><img width="600" src="https://leetcard.jacoblin.cool/DivyanshJamwal?ext=heatmap&colors=ece2cb,c9bb98,17282b,55625a,bf4f2e,3f6361,d9a441,bf4f2e" alt="LeetCode progress and heatmap"></a>
 </p>
 
 ### Guestbook
