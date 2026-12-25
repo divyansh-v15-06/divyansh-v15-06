@@ -361,6 +361,15 @@ def lanterns():
     save("stack.svg", w, h, "Tech stack: " + ", ".join(x.split(" ", 1)[1] for g in STACK for x in g), css, b)
 
 
+def lettering(x, y, k):
+    """The name as drawn outlines (Gloock typeface), with a lantern for the dot of the i."""
+    name = json.loads((OUT / "name.json").read_text())
+    dx, dy = name["dot"]
+    b = ('<linearGradient id="ink" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset=".6" stop-color="#ffe6c4"/><stop offset="1" stop-color="#ffb98a"/></linearGradient>'
+         f'<g transform="translate({x} {y}) scale({k})"><path d="{name["path"]}" fill="#0a1024" opacity=".45" transform="translate(1.5 3)"/><path d="{name["path"]}" fill="url(#ink)"/></g>')
+    return b + lamp(x + dx * k, y + dy * k - 17.5, .52)
+
+
 def night():
     """Header: a festival night on a lake below the Dhauladhar."""
     r = random.Random(15)
@@ -408,26 +417,78 @@ def night():
     b += f'<path d="M0 {h}V318Q46 312 84 326T150 {h}Z" fill="#080c1c"/>' + pines(r, (4, 20, 38, 55, 74, 96), 330, 92)
     b += f'<path d="M{w} {h}V330Q820 326 796 340T756 {h}Z" fill="#080c1c"/>' + pines(r, (806, 826, 843, 858), 344, 74)
     b += f'<rect width="{w}" height="{h}" filter="url(#grain)" opacity=".22"/></g>'
-    b += t(36, 66, "Divyansh Jamwal", 36, "#fff8f0", "", 'font-weight="600" letter-spacing="-.4"')
-    b += t(37, 93, "Backend and infrastructure, mostly in Rust and Go", 16, "#ccd2ee")
+    b += lettering(36, 80, .54) + t(38, 113, "Backend and infrastructure, mostly in Rust and Go", 16, "#ccd2ee", "", 'letter-spacing=".2"')
     save("night.svg", w, h, "A festival night on a lake below the Dhauladhar mountains. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go", css, b)
 
 
+def keeper():
+    """Deepa, who looks after the lanterns: teal braid, round glasses, mustard raincoat, red scarf. Origin is the middle of her face."""
+    coat, fold, skin, warm, hair, deep = "#e2a83c", "#b47a2c", "#c98d6c", "#a96b54", "#2f8a8c", "#1b5563"
+    b = f'<path d="M-27 34Q-34 14-20 12H20Q34 14 27 34Q14 46 0 46T-27 34Z" fill="{fold}"/>'  # hood, folded back
+    b += f'<path d="M-27 4C-31-32 31-32 27 4C28 16 27 24 30 31L10 36H-12L-24 30C-22 22-27 14-27 4Z" fill="{deep}"/>'
+    b += f'<path d="M-54 104C-56 62-42 46-18 38H18C42 46 56 62 54 104Z" fill="{coat}"/><path d="M-54 104C-55 78-50 62-40 52Q-44 78-38 104ZM54 104C55 78 50 62 40 52Q44 78 38 104Z" fill="{fold}" opacity=".7"/>'
+    b += f'<path d="M0 46V104" stroke="{fold}" stroke-width="2"/><path d="M-7 24H7V40H-7Z" fill="{warm}"/>'
+    b += '<path d="M-21 32Q0 44 21 32Q26 40 20 46Q0 56-20 46Q-26 40-21 32Z" fill="#c8433f"/><path d="M-20 38Q0 49 21 38" fill="none" stroke="#8f2b33" stroke-width="1.5"/><path d="M-16 45L-24 74L-13 77L-7 49Z" fill="#b53a3a"/><path d="M-24 74l-1 5M-20 75l-1 5M-16 76l-1 5" stroke="#c8433f" stroke-width="1.6"/>'
+    # Head: dips a little when she drinks.
+    b += f'<g transform="translate(0 7)"><g class="head"><path d="M-22-6C-23 12-12 25 0 27C12 25 23 12 22-6C22-28-22-28-22-6Z" fill="{skin}"/><path d="M-22-5Q-27-4-24 5Q-22 9-20 7ZM22-5Q27-4 24 5Q22 9 20 7Z" fill="{skin}"/>'
+    b += '<ellipse cx="-13" cy="12" rx="5" ry="2.6" fill="#e0705c" opacity=".45"/><ellipse cx="13" cy="12" rx="5" ry="2.6" fill="#e0705c" opacity=".45"/>'
+    b += '<g class="blink">'
+    for x in (-9.8, 9.8):
+        b += f'<ellipse cx="{x}" cy="4" rx="5" ry="5.6" fill="#fff8ee"/><g class="look"><ellipse cx="{x}" cy="4.6" rx="3.9" ry="4.9" fill="#b9652a"/><ellipse cx="{x}" cy="6.6" rx="2.8" ry="2.6" fill="#f0a94e"/><ellipse cx="{x}" cy="4.2" rx="2" ry="2.6" fill="#2a1418"/><circle cx="{x + 1.5}" cy="2.2" r="1.3" fill="#fff"/></g>'
+        out = 1 if x > 0 else -1
+        b += f'<path d="M{x - 5.4} 2.6Q{x} -4 {x + 5.4} 2.6" fill="none" stroke="#2a1a24" stroke-width="2" stroke-linecap="round"/><path d="M{x + out * 5.2:.1f} 2.4l{out * 2} -1.8" stroke="#2a1a24" stroke-width="1.5" stroke-linecap="round"/>'
+    b += '</g><g fill="none" stroke="#f0c27a" stroke-width="1" opacity=".9"><circle cx="-9.8" cy="5" r="8.6"/><circle cx="9.8" cy="5" r="8.6"/><path d="M-1.3 4Q0 3 1.3 4"/></g>'
+    b += f'<path d="M-14-6.5Q-10-9-6-7.5M6-7.5Q10-9 14-6.5" fill="none" stroke="{deep}" stroke-width="1.6" stroke-linecap="round"/><path d="M-.5 12.2h1.2" stroke="{warm}" stroke-width="1.4" stroke-linecap="round"/><path d="M-3.5 17Q0 20 3.8 16.6" fill="none" stroke="#8a3a3c" stroke-width="1.5" stroke-linecap="round"/>'
+    # Fringe swept to one side in loose locks, with two strands framing the face.
+    b += f'<path d="M-9-24C-24-24-30-10-27 8C-27 16-25 22-21 27C-22 18-23 8-20 0C-17-4-14-8-11-14C-12-8-13-5-15-2C-8-5-3-10 0-16C0-11-1-8-3-5C5-7 11-11 14-16C17-10 20-5 21 1C23 9 23 17 20 25C26 20 28 12 27 4C30-14 20-29 4-30C-2-30-6-28-9-24Z" fill="{hair}"/>'
+    b += '<path d="M-20-10C-16-19-8-24 2-25M8-24C15-22 20-17 22-10" fill="none" stroke="#7fd0c4" stroke-opacity=".65" stroke-width="1.8" stroke-linecap="round"/>'
+    b += f'<path d="M-11-14C-9-19-6-22-2-24M0-16C1-20 3-22 6-24M14-16C13-20 11-22 8-24" fill="none" stroke="{deep}" stroke-width="1"/><path d="M5-30Q8-36 14-34M2-30Q1-35-4-36" fill="none" stroke="{hair}" stroke-width="1.6" stroke-linecap="round"/></g></g>'
+    # Braid over one shoulder.
+    for n in range(5):
+        x, y, wide = 26 + n * 1.8 - n * n * .35, 32 + n * 8.6, 7.6 - n * .55
+        b += f'<path d="M{x - wide:.1f} {y - 4:.1f}Q{x - 1:.1f} {y - 3:.1f} {x + 1:.1f} {y + 7:.1f}Q{x - wide:.1f} {y + 6:.1f} {x - wide:.1f} {y - 4:.1f}Z" fill="{deep}"/><path d="M{x + wide:.1f} {y - 4:.1f}Q{x + 1:.1f} {y - 3:.1f} {x - 1:.1f} {y + 7:.1f}Q{x + wide:.1f} {y + 6:.1f} {x + wide:.1f} {y - 4:.1f}Z" fill="{hair}"/>'
+    b += '<path d="M22 80h10" stroke="#c8433f" stroke-width="3.5" stroke-linecap="round"/>' + f'<path d="M23 82Q22 92 26 97Q32 92 31 82Z" fill="{hair}"/>'
+    return b
+
+
+def hands():
+    """Forearms and mug, lifted together for a sip. The elbows stay hidden behind the table."""
+    b = '<path d="M-33 116L-13 62M33 116L13 62" stroke="#e2a83c" stroke-width="16" stroke-linecap="round"/><path d="M-20 70l12 4M20 70l-12 4" stroke="#b47a2c" stroke-width="2.5"/>'
+    b += '<path d="M-13 46H13V64Q13 70 7 70H-7Q-13 70-13 64Z" fill="#f7eae2"/><path d="M-13 53H13" stroke="#c8433f" stroke-width="2.5"/><ellipse cy="46" rx="13" ry="2.800" fill="#4b2a24" stroke="#f3e4dc" stroke-width="1.500"/>'
+    b += '<path d="M-14 53Q-19 58-15 66Q-9 69-7 64Q-5 57-9 54ZM14 53Q19 58 15 66Q9 69 7 64Q5 57 9 54Z" fill="#c98d6c"/><path d="M-13 59h6M-13 62.500h5M13 59h-6M13 62.500h-5" stroke="#a96b54" stroke-width="1"/>'
+    return re.sub(r"(\.\d)00\b", r"\1", b)
+
+
+def cat():
+    """Asleep on the table, as always."""
+    b = '<ellipse cy="13" rx="42" ry="4" fill="#120c18" opacity=".45"/><g class="breath"><path d="M-34 12C-38-12-6-22 14-16C36-10 42 6 34 12Q0 17-34 12Z" fill="#efe3da"/><path d="M4-17.500Q18-20 28-8Q14-4 4-17.500ZM-12-14Q-2-19 4-17Q0-6-9-7Z" fill="#8b86a8"/></g>'
+    b += '<path d="M33 10Q44 16 22 15Q0 18-14 14" fill="none" stroke="#8b86a8" stroke-width="6" stroke-linecap="round"/>'
+    b += '<path d="M-41-4L-40-16L-31-10H-25L-17-16L-15-3Q-15 11-28 11T-41-4Z" fill="#efe3da" stroke="#b9a9b4" stroke-width="1"/><path d="M-25-10L-17-16L-15-4Q-20-5-25-10Z" fill="#8b86a8"/><path d="M-41-4L-40-16L-31-10Q-32-4-41-2Z" fill="#8b86a8"/><path d="M-36 0Q-33.500 2.500-31 0M-25 0Q-22.500 2.500-20 0" fill="none" stroke="#3a2430" stroke-width="1.400" stroke-linecap="round"/><path d="M-29.500 4H-26.500L-28 5.500Z" fill="#d98880"/>'
+    return re.sub(r"(\.\d)00\b", r"\1", b)
+
+
 def cafe():
-    """A rainy cafe window: coffee going cold and a white flower in a glass."""
+    """Deepa's window seat on a rainy night, with coffee, the cat and a white flower."""
     r = random.Random(11)
     w, h, sill = 400, 250, 186
     css = LIT + """@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(230px)}}.fall{animation:fall 1s linear infinite}
 @keyframes slide{0%{transform:none}35%{transform:translateY(8px)}45%{transform:translateY(46px)}70%{transform:translateY(54px)}100%{transform:translateY(130px);opacity:0}}.slide{animation:slide 9s infinite ease-in}
-@keyframes steam{0%{stroke-dashoffset:60;opacity:0}30%{opacity:.6}100%{stroke-dashoffset:-60;opacity:0}}.steam{fill:none;stroke:#fff1e0;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:34 90;animation:steam 5s infinite linear both}
-@keyframes nod{50%{transform:rotate(2.5deg)}}.nod{transform-origin:292px 176px;animation:nod 6s infinite ease-in-out}"""
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}30%{opacity:.4}100%{stroke-dashoffset:-60;opacity:0}}.steam{fill:none;stroke:#fff1e0;stroke-width:2;stroke-linecap:round;stroke-dasharray:20 90;animation:steam 5s infinite linear both}
+@keyframes nod{50%{transform:rotate(2.5deg)}}.nod{transform-origin:352px 176px;animation:nod 6s infinite ease-in-out}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}.blink{transform-origin:0 5px;animation:blink 4.6s infinite}
+@keyframes look{0%,38%,66%,100%{transform:none}42%,62%{transform:translate(-1.3px,-1.2px)}}.look{animation:look 12s infinite}
+@keyframes sip{0%,72%,96%,100%{transform:none}78%,90%{transform:translateY(-21px)}}.sip{animation:sip 12s infinite ease-in-out}
+@keyframes head{0%,72%,96%,100%{transform:none}78%,90%{transform:translateY(3px) rotate(-2deg)}}.head{animation:head 12s infinite ease-in-out}
+@keyframes breath{50%{transform:scaleY(1.05)}}.breath{transform-origin:0 13px;animation:breath 4s infinite ease-in-out}
+@keyframes ray{0%,38%{stroke-dashoffset:14;opacity:0}40%{opacity:1}56%{stroke-dashoffset:-72;opacity:.9}64%,100%{stroke-dashoffset:-92;opacity:0}}
+.ray{fill:none;stroke:#ffc894;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:18 300;stroke-dashoffset:14;opacity:0;animation:ray 12s infinite}"""
     b = (f'<defs>{LANTERN}{SCENE}<clipPath id="r"><rect width="{w}" height="{h}" rx="8"/></clipPath><clipPath id="pane"><rect x="14" y="12" width="{w - 28}" height="{sill - 12}"/></clipPath>'
          '<filter id="far"><feGaussianBlur stdDeviation="1.8"/></filter><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#4a2f38"/><stop offset="1" stop-color="#1d1422"/></linearGradient></defs>'
          f'<g clip-path="url(#r)"><rect width="{w}" height="{h}" fill="#1a1322"/><g clip-path="url(#pane)"><g filter="url(#far)"><rect width="{w}" height="150" fill="url(#sky)"/>'
          f'{mountains(w, 140, .8)}<rect y="140" width="{w}" height="60" fill="url(#water)"/>')
     for _ in range(16):  # town lights, out of focus
         b += f'<circle cx="{r.uniform(20, 380):.0f}" cy="{r.uniform(128, 140):.0f}" r="{r.uniform(2, 5):.1f}" fill="#ffc98a" opacity="{r.uniform(.25, .6):.2f}"/>'
-    b += "</g>"
+    b += "".join(f'<path class="ray" pathLength="100" d="M176 44L{176 + 26 * math.cos(n * .393):.1f} {44 + 26 * math.sin(n * .393):.1f}"/>' for n in range(16)) + "</g>"
     for _ in range(46):
         x, y = r.uniform(10, 390), r.uniform(-20, 20)
         b += f'<path class="fall" style="animation-delay:-{r.uniform(0, 1):.2f}s;animation-duration:{r.uniform(.7, 1.2):.2f}s" d="M{x:.0f} {y:.0f}l-2 {r.uniform(10, 20):.0f}" stroke="#cdd6ff" stroke-opacity="{r.uniform(.12, .35):.2f}"/>'
@@ -438,18 +499,16 @@ def cafe():
         b += f'<g class="slide" style="animation-delay:-{r.uniform(0, 9):.1f}s"><path d="M{x:.0f} {y:.0f}v-22" stroke="#e6ebff" stroke-opacity=".16" stroke-width="1.6"/><ellipse cx="{x:.0f}" cy="{y:.0f}" rx="1.8" ry="2.6" fill="#f0f3ff" opacity=".75"/></g>'
     b += '</g><path d="M14 12H386V186H14ZM138 12V186M262 12V186M14 70H386" fill="none" stroke="#2a1c28" stroke-width="7"/>'
     b += '<path d="M141 15V186M265 15V186M17 73H386" stroke="#7a4d48" stroke-opacity=".5"/>' + lamp(76, 8, 1.25)
+    b += f'<g transform="translate(256 104)">{keeper()}<g class="sip">{hands()}'
+    b += "".join(f'<path class="steam" style="animation-delay:-{i * 1.7:.1f}s" d="{d}"/>' for i, d in enumerate(("M-6 42c-5-5 2-8-2-13", "M6 42c5-5-2-8 2-13"))) + "</g></g>"
     b += f'<rect y="{sill}" width="{w}" height="{h - sill}" fill="url(#wood)"/><path d="M0 {sill}H{w}" stroke="#c98a78" stroke-opacity=".6"/><ellipse cx="100" cy="206" rx="110" ry="14" fill="#ffb066" opacity=".12"/>'
     b += '<path d="M0 212H400M0 234H400" stroke="#120c18" stroke-opacity=".5"/>'
-    for i, d in enumerate(("M170 172c-8-12 8-20 0-34s6-18 2-30", "M182 172c8-12-6-22 2-36s-6-16 0-28", "M176 170c-4-14 6-24 2-40")):
-        b += f'<path class="steam" style="animation-delay:-{i * 1.7:.1f}s" d="{d}"/>'
-    b += '<ellipse cx="177" cy="215" rx="36" ry="6" fill="#d8c5c4"/><ellipse cx="177" cy="213" rx="36" ry="5.500" fill="#f3e4dc"/>'.replace("5.500", "5.5")
-    b += '<path d="M154 180H200Q200 210 177 211Q154 210 154 180Z" fill="#f7eae2"/><path d="M188 181H200Q200 208 180 211Q190 200 188 181Z" fill="#c9aeb4" opacity=".6"/>'
-    b += '<path d="M200 185q13-1 11 9t-15 8" fill="none" stroke="#f3e4dc" stroke-width="3.5"/><ellipse cx="177" cy="180" rx="23" ry="4.5" fill="#f3e4dc"/><ellipse cx="177" cy="180.5" rx="20" ry="3.4" fill="#4b2a24"/>'
-    b += '<g class="nod"><path d="M292 206Q290 170 298 132" fill="none" stroke="#7f9a7c" stroke-width="2.5"/><path d="M293 172q14-14 22-12-6 14-22 14Z" fill="#6d8a70"/><g transform="translate(298 128)">'
+    b += '<g class="nod"><path d="M352 206Q350 170 358 132" fill="none" stroke="#7f9a7c" stroke-width="2.5"/><path d="M353 172q14-14 22-12-6 14-22 14Z" fill="#6d8a70"/><g transform="translate(358 128)">'
     b += "".join(f'<ellipse cy="-10" rx="5" ry="10" fill="{"#fffaf4" if n % 2 else "#e9dfe8"}" transform="rotate({n * 45})"/>' for n in range(8))
-    b += '<circle r="5" fill="#ffc46b"/></g></g><path d="M277 166H309L305 214H281Z" fill="#cfe0ff" fill-opacity=".2" stroke="#dfe8ff" stroke-opacity=".55"/><path d="M279 184H307L305 213H281Z" fill="#a9c4ff" fill-opacity=".22"/><path d="M283 171l2 36" stroke="#fff" stroke-opacity=".5"/>'
+    b += '<circle r="5" fill="#ffc46b"/></g></g><path d="M337 166H369L365 214H341Z" fill="#cfe0ff" fill-opacity=".2" stroke="#dfe8ff" stroke-opacity=".55"/><path d="M339 184H367L365 213H341Z" fill="#a9c4ff" fill-opacity=".22"/><path d="M343 171l2 36" stroke="#fff" stroke-opacity=".5"/>'
+    b += f'<g transform="translate(108 203)">{cat()}</g>'
     b += f'<rect width="{w}" height="{h}" filter="url(#grain)" opacity=".2"/></g>'
-    save("cafe.svg", w, h, "A rainy cafe window at night, with steaming coffee and a white flower", css, b)
+    save("cafe.svg", w, h, "Deepa the lantern keeper drinking coffee by a rainy window, with her cat asleep on the table", css, b)
 
 
 if __name__ == "__main__":
