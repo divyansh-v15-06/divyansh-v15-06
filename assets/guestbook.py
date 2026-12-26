@@ -92,15 +92,18 @@ def boat(r):
     return b + '<path class="wake" d="M118 14h34M110 20h26M-146 12h20" stroke="#e6e8da" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/>'
 
 
-def draw(people):
-    w, h, sea = 860, 410, 156
-    r = random.Random(8)
-    css = art.LIT + art.LADY + "@keyframes bob{50%{transform:translateY(-3px)}}.bob{animation:bob 5s infinite ease-in-out}" + """
+MOTION = "@keyframes bob{50%{transform:translateY(-3px)}}.bob{animation:bob 5s infinite ease-in-out}" + """
 @keyframes float{0%,100%{transform:translate(0,0) rotate(-.8deg)}50%{transform:translate(-5px,2px) rotate(.8deg)}}.float{animation:float 6s infinite ease-in-out}
 @keyframes row{0%,100%{transform:rotate(9deg)}45%{transform:rotate(-13deg)}70%{transform:rotate(-6deg) translateY(-6px)}}.row{transform-origin:40px -44px;animation:row 3.6s infinite ease-in-out}
 @keyframes wake{0%,100%{opacity:.2}50%{opacity:1}}.wake{animation:wake 3.6s infinite}
 @keyframes petal{from{transform:translate(0,0) rotate(0)}to{transform:translate(-300px,250px) rotate(420deg)}}.petal{animation:petal 14s linear infinite}
 """
+
+
+def draw(people):
+    w, h, sea = 860, 410, 156
+    r = random.Random(8)
+    css = art.LIT + art.LADY + MOTION
     b = ('<defs><linearGradient id="hull" x2="0" y2="1"><stop stop-color="#8a5a38"/><stop offset="1" stop-color="#33261c"/></linearGradient></defs>'
          f'<defs>{art.LANTERN}{art.SCENE}<clipPath id="r"><rect width="{w}" height="{h}" rx="8"/></clipPath></defs><g clip-path="url(#r)">'
          f'<rect width="{w}" height="{sea}" fill="url(#sky)"/>')

@@ -1,68 +1,20 @@
-<img src="assets/night.svg" width="100%" alt="A moonlit night on a lake below the Dhauladhar mountains. Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go">
+<p><img align="top" src="assets/scroll/sky.svg" width="100%" alt="Divyansh Jamwal, backend and infrastructure, mostly in Rust and Go. A full moon over snow peaks."><img align="top" src="assets/scroll/cafe.svg" width="100%" alt="Deepa the lantern keeper drinks coffee in a snowy mountain cabin with her cat asleep on the table."><a href="https://www.linkedin.com/in/divyansh-jamwal-95401b341/"><img align="top" src="assets/scroll/sign-linkedin.svg" width="25%" alt="LinkedIn"></a><a href="mailto:divyanshxanshu@gmail.com"><img align="top" src="assets/scroll/sign-email.svg" width="25%" alt="Email"></a><a href="https://x.com/divyansh_ye15"><img align="top" src="assets/scroll/sign-x.svg" width="25%" alt="X"></a><a href="https://leetcode.com/u/DivyanshJamwal/"><img align="top" src="assets/scroll/sign-leetcode.svg" width="25%" alt="LeetCode"></a><a href="https://github.com/divyansh-v15-06/linux"><img align="top" src="assets/scroll/linuxquest.svg" width="50%" alt="LinuxQuest: a command opens a door in the mountain."></a><a href="https://github.com/divyansh-v15-06/Dheere"><img align="top" src="assets/scroll/dheere.svg" width="50%" alt="Dheere: a snail carries a textbook from Hindi to English."></a><a href="https://github.com/divyansh-v15-06/atlas"><img align="top" src="assets/scroll/atlas.svg" width="50%" alt="Atlas: a college with 14 windows, one per department."></a><a href="https://github.com/divyansh-v15-06/ChainMerge"><img align="top" src="assets/scroll/chainmerge.svg" width="50%" alt="ChainMerge: eight threads wound into one rope."></a><a href="https://github.com/divyansh-v15-06/pipedream"><img align="top" src="assets/scroll/pipedream.svg" width="50%" alt="Pipedream: a block of code pressed smaller."></a><a href="https://github.com/divyansh-v15-06/PLANT-OS"><img align="top" src="assets/scroll/plantos.svg" width="50%" alt="PLANT//OS: milk bottles filling in a dairy."></a><img align="top" src="assets/scroll/street.svg" width="100%" alt="Lanterns over the village street: Rust, Go, TypeScript, Python, Node.js, PostgreSQL, Linux, Docker, Kubernetes, Terraform, Solidity, Stellar."><a href="https://github.com/divyansh-v15-06/Watchtower"><img align="top" src="assets/scroll/lookout.svg" width="50%" alt="Lookout: a lighthouse shining over the lake."></a><a href="https://github.com/divyansh-v15-06/pulse"><img align="top" src="assets/scroll/pulse.svg" width="50%" alt="Pulse: a fisher pulling a coin from the lake."></a><a href="https://github.com/divyansh-v15-06/divyansh-v15-06/issues/new?title=Lantern%3A%20your%20message%20here&body=Change%20the%20message%20in%20the%20title%2C%20then%20submit.%20Your%20username%20goes%20on%20the%20lantern."><img align="top" src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/lake.svg" width="100%" alt="The guestbook: one floating lantern for each visitor who signed. Click to light yours."></a><img align="top" src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/bed.svg" width="100%" alt="My year on GitHub as glowing plants on the lake bed, one per week"></p>
 
-<img align="right" src="assets/cafe.svg" width="38%" alt="Deepa the lantern keeper looking out at the moon over coffee, with her cat asleep on the table">
+I'm Divyansh, a computer science undergrad at NIT Hamirpur (2024 – 2028, CGPA 8.76). I build backend systems in Rust, Go and Node.js, and run three Linux servers for my college with Docker. I also qualified for the Summer of Bitcoin 2026 challenge round, working on PSBTs (BIP-174) and transaction analysis. Also a Reze fan.
 
-I'm a computer science undergrad at NIT Hamirpur (2024 – 2028, CGPA 8.76). I build backend systems in Rust, Go and Node.js, and run three Linux servers for my college with Docker. Right now I'm working on Lookout and Dheere. I also qualified for the Summer of Bitcoin 2026 challenge round, working on PSBTs (BIP-174) and transaction analysis. Also a Reze fan.
+[LinkedIn](https://www.linkedin.com/in/divyansh-jamwal-95401b341/) · [Email](mailto:divyanshxanshu@gmail.com) · [X](https://x.com/divyansh_ye15) · [LeetCode](https://leetcode.com/u/DivyanshJamwal/) · [Light a lantern](https://github.com/divyansh-v15-06/divyansh-v15-06/issues/new?title=Lantern%3A%20your%20message%20here&body=Change%20the%20message%20in%20the%20title%2C%20then%20submit.%20Your%20username%20goes%20on%20the%20lantern.)
 
-[LinkedIn](https://www.linkedin.com/in/divyansh-jamwal-95401b341/) · [Email](mailto:divyanshxanshu@gmail.com) · [X](https://x.com/divyansh_ye15) · [LeetCode](https://leetcode.com/u/DivyanshJamwal/)
+**Projects**
 
-<br clear="right">
+- [Lookout](https://github.com/divyansh-v15-06/Watchtower): settles your Stellar payment channel while your server is down, without your secret key. Rust, Soroban. [Demo video](https://youtu.be/FmVGo_xaJas)
+- [Dheere](https://github.com/divyansh-v15-06/Dheere): moves a science textbook page from Hindi to English in five steps. Python, FastAPI.
+- [Atlas](https://github.com/divyansh-v15-06/atlas): one portal for 14 departments at NIT Hamirpur. Go, Next.js, PostgreSQL. [Live](https://tempcse.nith.ac.in)
+- [ChainMerge](https://github.com/divyansh-v15-06/ChainMerge): decodes transactions from eight blockchains into one schema. Rust, TypeScript, Python. [npm](https://www.npmjs.com/package/chainmerge-sdk), [PyPI](https://pypi.org/project/chainmerge-sdk/)
+- [Pipedream](https://github.com/divyansh-v15-06/pipedream): a reinforcement learning agent that chooses which LLVM pass to run next. Python, PPO.
+- [LinuxQuest](https://github.com/divyansh-v15-06/linux): learn Linux through a story-driven CTF. Go, TypeScript. In development.
+- [PLANT//OS](https://github.com/divyansh-v15-06/PLANT-OS): a simulated dairy plant with virtual PLCs. Go, Python, Modbus TCP.
+- [Pulse](https://github.com/divyansh-v15-06/pulse): finds unclaimed prediction market winnings. TypeScript, Solidity. [Live on testnet](https://pulse-iota-one-81.vercel.app/)
 
-### Projects
+**Open source:** [Nostr Components](https://github.com/saiy2k/nostr-components), keyboard accessibility for the follow button ([#51](https://github.com/saiy2k/nostr-components/pull/51)) and install docs ([#49](https://github.com/saiy2k/nostr-components/pull/49)).
 
-<p align="center">
-<a href="https://github.com/divyansh-v15-06?tab=repositories"><img src="assets/projects-1.svg" width="390" alt="ChainMerge decodes transactions from eight blockchains into one schema. Dheere moves a science textbook page from Hindi to English in five steps."></a>
-<a href="https://github.com/divyansh-v15-06?tab=repositories"><img src="assets/projects-2.svg" width="390" alt="Lookout settles your Stellar payment channel while your server is down. LinuxQuest teaches Linux through a story-driven CTF."></a>
-<a href="https://github.com/divyansh-v15-06?tab=repositories"><img src="assets/projects-3.svg" width="390" alt="Atlas is one portal for 14 departments at NIT Hamirpur. PLANT//OS simulates a dairy plant with virtual PLCs."></a>
-<a href="https://github.com/divyansh-v15-06?tab=repositories"><img src="assets/projects-4.svg" width="390" alt="Pipedream is a reinforcement learning agent that chooses LLVM passes. Pulse finds unclaimed prediction market winnings, on testnet."></a>
-</p>
-
-<p align="center">
-<b>Code:</b> <a href="https://github.com/divyansh-v15-06/ChainMerge">ChainMerge</a> · <a href="https://github.com/divyansh-v15-06/Watchtower">Lookout</a> · <a href="https://github.com/divyansh-v15-06/atlas">Atlas</a> · <a href="https://github.com/divyansh-v15-06/pipedream">Pipedream</a> · <a href="https://github.com/divyansh-v15-06/Dheere">Dheere</a> · <a href="https://github.com/divyansh-v15-06/linux">LinuxQuest</a> · <a href="https://github.com/divyansh-v15-06/PLANT-OS">PLANT//OS</a> · <a href="https://github.com/divyansh-v15-06/pulse">Pulse</a>
-<br>
-<b>Try:</b> ChainMerge on <a href="https://www.npmjs.com/package/chainmerge-sdk">npm</a> and <a href="https://pypi.org/project/chainmerge-sdk/">PyPI</a> · Lookout <a href="https://youtu.be/FmVGo_xaJas">demo video</a> · <a href="https://tempcse.nith.ac.in">Atlas</a> · <a href="https://pulse-iota-one-81.vercel.app/">Pulse</a>
-</p>
-
-<img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/latest.svg" width="100%" alt="My four most recently updated repositories">
-
-### Open source
-
-[Nostr Components](https://github.com/saiy2k/nostr-components): keyboard accessibility for the follow button ([#51](https://github.com/saiy2k/nostr-components/pull/51)) and install docs ([#49](https://github.com/saiy2k/nostr-components/pull/49)).
-
-### What I work with
-
-<img src="assets/stack.svg" width="100%" alt="My tech stack as festival lanterns, listed as text below">
-
-<details>
-<summary>As text</summary>
-
-- **Languages:** Rust, Go, Python, TypeScript, JavaScript, C++, Solidity, Bash
-- **Web:** Axum, Node.js, Express, Flask, React, Next.js
-- **Infrastructure:** Linux, Docker, Kubernetes, Terraform, AWS, Google Cloud, Nginx, Jenkins, GitHub Actions
-- **Data:** PostgreSQL, SQLite, IPFS
-- **Chains:** Bitcoin, Ethereum (Hardhat), Solana, Stellar (Soroban), Aptos (Move), Sui, Cosmos, Polkadot, Starknet
-
-</details>
-
-### On campus
-
-Co-lead of GDG on Campus NIT Hamirpur, EC coordinator at E-Cell, and project lead for GDG Abyss, a web-based event platform.
-
-### GitHub stats
-
-<img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/skyline.svg" width="100%" alt="My year on GitHub as a city skyline, one building per week, with contributions, merged pull requests and streaks">
-
-<p align="center">
-<img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/languages.svg" width="390" alt="Languages by repository">
-<img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/weekdays.svg" width="390" alt="Contributions by day of the week">
-</p>
-
-<p align="center">
-<a href="https://leetcode.com/u/DivyanshJamwal/"><img width="600" src="https://leetcard.jacoblin.cool/DivyanshJamwal?ext=heatmap&colors=ece2cb,c9bb98,17282b,55625a,bf4f2e,3f6361,d9a441,bf4f2e" alt="LeetCode progress and heatmap"></a>
-</p>
-
-### Guestbook
-
-<a href="https://github.com/divyansh-v15-06/divyansh-v15-06/issues/new?title=Lantern%3A%20your%20message%20here&body=Change%20the%20message%20in%20the%20title%2C%20then%20submit.%20Your%20username%20goes%20on%20the%20lantern."><img src="https://raw.githubusercontent.com/divyansh-v15-06/divyansh-v15-06/output/guestbook.svg" width="100%" alt="Lanterns floating on the lake, one for each visitor who signed"></a>
-
-**[Light a lantern](https://github.com/divyansh-v15-06/divyansh-v15-06/issues/new?title=Lantern%3A%20your%20message%20here&body=Change%20the%20message%20in%20the%20title%2C%20then%20submit.%20Your%20username%20goes%20on%20the%20lantern.)** and your username floats on the water. You only need to edit the title and submit.
+**On campus:** co-lead of GDG on Campus NIT Hamirpur, EC coordinator at E-Cell, and project lead for GDG Abyss, a web-based event platform.
