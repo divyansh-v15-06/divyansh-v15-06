@@ -397,6 +397,8 @@ def night():
 
 # Deepa, who looks after the lanterns: long silver hair, grey eyes, indigo shawl, moon earring. Seen from the side.
 SHAWL, FOLD, SKIN, BLUSH, SILVER, STEEL = "#2c4560", "#1b2e43", "#e2bd9b", "#bb8a6c", "#dcded3", "#8fa3a2"
+TRIM, SEASON = SILVER, None  # set by scroll.py; None is Deepa as first drawn
+LASH = '<path d="M-29.8-2.8Q-20-7.5-12.5 1.5Q-20-3.8-27-2.2Z" fill="#17282b"/>'
 LADY = """@keyframes hair{50%{transform:rotate(-3.5deg) skewX(-3deg)}}.hair{transform-origin:10px -30px;animation:hair 5s infinite ease-in-out}.slow{animation-duration:7s;animation-delay:-2s}
 @keyframes lid{0%,93%,99%,100%{opacity:0}94.5%,97%{opacity:1}}.lid{opacity:0;animation:lid 5s infinite}
 @keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}.sway{transform-origin:7px 13px;animation:sway 3.4s infinite ease-in-out}"""
@@ -413,8 +415,15 @@ def lock(a, z, r, n=6, base=SILVER):
     return b
 
 
+def people():
+    import people as module  # people.py draws with this module, so it loads late
+    return module
+
+
 def tresses():
     """The long hair that blows out behind her. Goes under the shawl and head."""
+    if SEASON in people().HEADS:
+        return people().BACKS.get(SEASON, str)()
     r = random.Random(6)
     back = (((8, -46), (62, -44), (50, 34), (122, 44)), ((0, -10), (30, 20), (44, 66), (122, 44))), (((10, -40), (50, -20), (40, 60), (104, 84)), ((0, -10), (20, 20), (26, 84), (104, 84)))
     front = (((4, -48), (60, -50), (42, 20), (98, 62)), ((10, -20), (30, 10), (34, 66), (98, 62))), (((14, -40), (48, -20), (30, 50), (70, 104)), ((6, -10), (20, 20), (12, 80), (70, 104)))
@@ -422,9 +431,8 @@ def tresses():
     return b + '<g class="hair">' + "".join(lock(a, z, r, 7) for a, z in front) + "</g>"
 
 
-def head():
-    """Her profile, facing left. About 96 units from crown to chin, origin near the ear."""
-    r = random.Random(9)
+def features():
+    """A face in profile, looking left. About 96 units from crown to chin, origin near the ear."""
     b = f'<path d="M-9 30Q-5 48-12 70H22Q14 46 18 18Z" fill="{SKIN}"/><path d="M-9 40Q2 37 12 22L18 18Q13 46 18 60Q3 56-7 46Z" fill="{BLUSH}"/>'
     b += (f'<path d="M-20-38C-29-31-32-19-31-9C-31-5-29.5-3-30 0C-32 5-36-1-38 12.500C-38.500 15-35 16-32.500 16.500C-32 18-35 19.500-35 21.200C-35 22.800-32.500 23-31.500 23.500C-32.500 24.500-34.500 25.800-34 27.800C-33.500 29.800-30 30-29.500 32'
           f'C-29.500 34-31.500 37-30 40.500C-28 44.500-22 45-17 43.500C-6 40 6 34 14 22L20-34Z" fill="{SKIN}"/>').replace("36-1-38", "36.500 9-38").replace("00", "")
@@ -432,10 +440,18 @@ def head():
     b += '<path d="M-34.6 21.4Q-34 19.2-31.6 20.2L-27 22.8L-31.6 23.4ZM-33.8 27.2Q-34 25-31.4 24L-27 22.8Q-28.6 27.4-31.6 28.2Z" fill="#b0583f"/><path d="M-31.6 23.4Q-28.4 23.6-26 22" fill="none" stroke="#6b3128" stroke-width=".9" stroke-linecap="round"/>'
     # Eye, seen from the side, and the lid that closes over it.
     b += '<path d="M-27.500-3Q-25.200 1-26.600 5.500Q-20 6-14.500 1.500Q-19-5-27.500-3Z" fill="#f6f0e0"/><ellipse cx="-24.600" cy="1.200" rx="2.500" ry="4.200" fill="#6d8791"/><ellipse cx="-25" cy="1.200" rx="1.300" ry="2.200" fill="#17282b"/><circle cx="-24.200" cy="-.800" r=".900" fill="#fff"/>'.replace("00", "")
-    lash = '<path d="M-29.800-2.800Q-20-7.500-12.500 1.500Q-20-3.800-27-2.200Z" fill="#17282b"/>'.replace("00", "")
-    b += lash + f'<g class="lid"><path d="M-29.500-5Q-19-8-12 2Q-18 8-27.500 7Z" fill="{SKIN}"/><path d="M-28.500 4Q-20 7.500-12.500 2" fill="none" stroke="#17282b" stroke-width="1.7" stroke-linecap="round"/></g>'.replace("500", "5")
+    b += LASH + f'<g class="lid"><path d="M-29.500-5Q-19-8-12 2Q-18 8-27.500 7Z" fill="{SKIN}"/><path d="M-28.500 4Q-20 7.500-12.500 2" fill="none" stroke="#17282b" stroke-width="1.7" stroke-linecap="round"/></g>'.replace("500", "5")
     b += f'<path d="M-29-11.500Q-21-16.500-11-11.500Q-21-14-29-11.500Z" fill="#66797a" stroke="#66797a" stroke-width=".8"/>'.replace("500", "5")
     b += f'<path d="M3-3Q12-7 12 3Q11 11 6 13Q2 9 3-3Z" fill="{SKIN}"/><path d="M6 0Q10-1 9 4L6 8" fill="none" stroke="{BLUSH}" stroke-width="1.2" stroke-linecap="round"/>'
+    return b
+
+
+def head():
+    """Whoever keeps the lanterns this season."""
+    if SEASON in people().HEADS:
+        return people().HEADS[SEASON]()
+    r = random.Random(9)
+    b = features()
     # Hair swept back over the crown, tucked behind the ear, with one loose lock by the cheek.
     b += lock(((-21, -37), (-14, -58), (30, -62), (38, -18)), ((-21, -37), (-12, -26), (2, -18), (10, -6)), r, 9)
     b += lock(((38, -20), (42, 0), (30, 22), (40, 46)), ((9, -8), (16, 6), (14, 26), (22, 48)), r, 7)
@@ -443,19 +459,23 @@ def head():
     return b + '<g class="sway"><path d="M7 12V18" stroke="#f3dfae" stroke-width="1"/><path d="M8.500 18A5.500 5.500 0 1 0 12 26.500A4.800 4.800 0 0 1 8.500 18Z" fill="#edc877"/></g>'.replace("500", "5").replace("800", "8")
 
 
+def collar():
+    return people().FRONTS.get(SEASON, "")
+
+
 def keeper():
     """Deepa at the window table. Origin is by her ear; the table edge sits 112 below."""
     b = tresses() + f'<path d="M-16 58Q-34 70-40 112H84Q80 74 46 62Q32 58 22 52Q4 72-16 58Z" fill="{SHAWL}"/>'
     b += f'<path d="M22 52Q32 58 46 62Q80 74 84 112H62Q58 82 22 52Z" fill="{FOLD}"/><path d="M-16 58Q4 72 22 52Q26 60 20 68Q2 82-22 66Z" fill="{FOLD}"/><path d="M20 68Q28 88 24 112M-22 70Q-26 90-24 112M42 72Q50 90 50 112" fill="none" stroke="{FOLD}" stroke-width="1.8"/>'
-    for n in range(7):  # silver embroidery along the shawl's edge
+    for n in range(7 if SEASON in (None, "winter", "spring") else 0):  # silver embroidery along the shawl's edge
         x, y = 23 + n * 6.2, 57 + n * 8 + n * n * .15
-        b += f'<path d="M{x:.1f} {y:.1f}l3.500 4-3.500 4-3.500-4z" fill="none" stroke="{SILVER}" stroke-width="1.1"/>'.replace("500", "5")
-    return b + f'<g class="head">{head()}</g>'
+        b += f'<path d="M{x:.1f} {y:.1f}l3.500 4-3.500 4-3.500-4z" fill="none" stroke="{TRIM}" stroke-width="1.1"/>'.replace("500", "5")
+    return b + collar() + f'<g class="head">{head()}</g>'
 
 
 def hands():
     """Forearm and cup, lifted together for a sip. The elbow stays hidden behind the table."""
-    b = f'<path d="M14 172Q-6 122-42 98" fill="none" stroke="{SHAWL}" stroke-width="25" stroke-linecap="round"/><path d="M22 160Q4 122-34 92" fill="none" stroke="{FOLD}" stroke-width="2"/><path d="M-33 85L-51 107" stroke="{SILVER}" stroke-width="2.4"/><path d="M-37 82L-55 104" stroke="{OCHRE}" stroke-width="1.6"/>'
+    b = f'<path d="M14 172Q-6 122-42 98" fill="none" stroke="{SHAWL}" stroke-width="25" stroke-linecap="round"/><path d="M22 160Q4 122-34 92" fill="none" stroke="{FOLD}" stroke-width="2"/><path d="M-33 85L-51 107" stroke="{TRIM}" stroke-width="2.4"/><path d="M-37 82L-55 104" stroke="{OCHRE}" stroke-width="1.6"/>'
     b += '<path d="M-78 70H-52V90Q-52 97-59 97H-71Q-78 97-78 90Z" fill="#ece2cb"/><path d="M-78 77H-52" stroke="#bf4f2e" stroke-width="2.6"/><ellipse cx="-65" cy="70" rx="13" ry="2.800" fill="#3b2a20" stroke="#f4ead2" stroke-width="1.500"/>'.replace("800", "8").replace("500", "5")
     return b + f'<path d="M-44 88Q-50 78-58 80L-69 82Q-73 84-69 86L-60 86L-70 88Q-73 91-69 92L-60 91L-68 94Q-70 97-66 97L-54 98Q-47 98-42 100Z" fill="{SKIN}"/><path d="M-69 87L-58 86M-69 92.500L-58 91" stroke="{BLUSH}" stroke-width="1"/>'.replace("500", "5")
 

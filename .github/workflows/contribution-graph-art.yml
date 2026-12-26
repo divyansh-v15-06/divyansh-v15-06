@@ -8,7 +8,7 @@ on:
     types: [opened, edited, deleted, labeled, unlabeled]
   push:
     branches: [main]
-    paths: [".github/workflows/contribution-graph-art.yml", "assets/art.py", "assets/stats.py", "assets/guestbook.py", "assets/scroll.py"]
+    paths: [".github/workflows/contribution-graph-art.yml", "assets/art.py", "assets/stats.py", "assets/guestbook.py", "assets/scroll.py", "assets/seasons.py", "assets/people.py"]
 
 jobs:
   # Reply to a new guestbook entry and close it, so the issue list stays empty.
@@ -53,7 +53,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 assets/guestbook.py "${{ github.repository }}" /tmp/cards
 
-      - name: Draw the lake and lake bed of the scroll painting
+      - name: Paint the scroll for the current season
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 assets/scroll.py "${{ github.repository }}" /tmp/cards

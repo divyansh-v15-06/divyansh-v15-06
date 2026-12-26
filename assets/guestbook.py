@@ -81,8 +81,8 @@ def boat(r):
     # Deepa, drawn once in art.py and shared with the café.
     b += f'<g transform="translate(40 -82) scale(.5)">{art.tresses()}</g>'
     b += f'<path d="M12-6Q18-30 27-50Q34-57 50-56Q66-52 72-34Q80-18 82-6Z" fill="{coat}"/><path d="M50-56Q66-52 72-34Q80-18 82-6H62Q64-34 50-56Z" fill="{fold}"/><path d="M32-46Q26-24 28-6" fill="none" stroke="{fold}" stroke-width="1.4"/>'
-    b += "".join(f'<path d="M{51 + n * 2.6:.1f} {-51 + n * 8}l2 3-2 3-2-3z" fill="none" stroke="{art.SILVER}" stroke-width=".9"/>' for n in range(6))
-    b += f'<g transform="translate(40 -82) scale(.5)">{art.head()}</g><path d="M31-55Q42-46 53-57Q57-50 51-46Q40-40 29-48Z" fill="{fold}"/>'
+    b += "".join(f'<path d="M{51 + n * 2.6:.1f} {-51 + n * 8}l2 3-2 3-2-3z" fill="none" stroke="{art.TRIM}" stroke-width=".9"/>' for n in range(6))
+    b += f'<g transform="translate(40 -82) scale(.5)">{art.collar()}{art.head()}</g><path d="M31-55Q42-46 53-57Q57-50 51-46Q40-40 29-48Z" fill="{fold}"/>'
     # Near side of the hull hides her knees and the flower stems.
     b += '<path d="M-128-34Q-116-20-92-11Q-30-3 40-5Q94-8 128-38Q126-14 104 5Q88 15 40 16H-54Q-104 14-128-34Z" fill="url(#hull)"/><path d="M-128-34Q-116-20-92-11Q-30-3 40-5Q94-8 128-38" fill="none" stroke="#d9a441" stroke-width="1.8" stroke-linecap="round"/><path d="M-104 0Q-30 7 40 5Q88 3 114-12" fill="none" stroke="#120f0c" stroke-opacity=".6"/>'
     b += "".join(f'<path d="M{x}-1l4 4-4 4-4-4z" fill="#d9a441" opacity=".8"/>' for x in range(-66, 80, 24))
